@@ -47,3 +47,6 @@ Thumbs.db
 *.pfx
 *.jks
 *.keystore
+
+# Generated scene-template defaults for this project
+/ProjectSettings/SceneTemplateSettings.json
