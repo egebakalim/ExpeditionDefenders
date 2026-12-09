@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -141,6 +140,13 @@ public class TowerPlacement : MonoBehaviour
             return;
         }
 
+        if (!HasTowerAccess(towerData))
+        {
+            CancelPlacement();
+            consumedInputFrame = Time.frameCount;
+            return;
+        }
+
         CancelPlacement();
 
         selectedTower = towerData;
@@ -157,6 +163,23 @@ public class TowerPlacement : MonoBehaviour
         currentPreviewMaterial = null;
 
         preview.SetActive(false);
+    }
+
+    private bool HasTowerAccess(TowerData data)
+    {
+        if (data == null) return false;
+        if (!ProgressionSaveSystem.TryIsTowerUnlocked(data.TowerId,
+            out bool unlocked, out string error))
+        {
+            Debug.LogWarning("Cannot build " + data.TowerName + ": " + error, this);
+            return false;
+        }
+        if (!unlocked)
+        {
+            Debug.LogWarning(data.TowerName + " is locked. Unlock it with crystals first.", this);
+            return false;
+        }
+        return true;
     }
 
     private bool IsPlacementValid(Vector3 position)
@@ -273,6 +296,12 @@ public class TowerPlacement : MonoBehaviour
             return;
 
         TowerData purchasedData = selectedTower;
+        // Recheck authorization before spending, not just when selecting.
+        if (!HasTowerAccess(purchasedData))
+        {
+            CancelPlacement();
+            return;
+        }
         int cost = purchasedData.Cost;
 
         if (!goldManager.TrySpend(cost))

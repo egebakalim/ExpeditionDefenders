@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58c49793927e345efa79d60e551b5edc, type: 3}
+  m_Name: WD_StandardExpedition
+  m_EditorClassIdentifier: Assembly-CSharp::ExpeditionWaveData
+  waves:
+  - enemyCount: 6
+    spawnDuration: 20
+    completionReward: 30
+    isBossWave: 0
+  - enemyCount: 8
+    spawnDuration: 20
+    completionReward: 35
+    isBossWave: 0
+  - enemyCount: 10
+    spawnDuration: 20
+    completionReward: 40
+    isBossWave: 0
+  - enemyCount: 12
+    spawnDuration: 20
+    completionReward: 45
+    isBossWave: 0
+  - enemyCount: 8
+    spawnDuration: 20
+    completionReward: 60
+    isBossWave: 1
+  - enemyCount: 12
+    spawnDuration: 25
+    completionReward: 55
+    isBossWave: 0
+  - enemyCount: 14
+    spawnDuration: 25
+    completionReward: 60
+    isBossWave: 0
+  - enemyCount: 16
+    spawnDuration: 25
+    completionReward: 65
+    isBossWave: 0
+  - enemyCount: 18
+    spawnDuration: 25
+    completionReward: 70
+    isBossWave: 0
+  - enemyCount: 12
+    spawnDuration: 25
+    completionReward: 85
+    isBossWave: 1
+  - enemyCount: 18
+    spawnDuration: 30
+    completionReward: 80
+    isBossWave: 0
+  - enemyCount: 20
+    spawnDuration: 30
+    completionReward: 85
+    isBossWave: 0
+  - enemyCount: 22
+    spawnDuration: 30
+    completionReward: 90
+    isBossWave: 0
+  - enemyCount: 24
+    spawnDuration: 30
+    completionReward: 95
+    isBossWave: 0
+  - enemyCount: 16
+    spawnDuration: 30
+    completionReward: 110
+    isBossWave: 1
+  - enemyCount: 24
+    spawnDuration: 35
+    completionReward: 105
+    isBossWave: 0
+  - enemyCount: 26
+    spawnDuration: 35
+    completionReward: 110
+    isBossWave: 0
+  - enemyCount: 28
+    spawnDuration: 35
+    completionReward: 115
+    isBossWave: 0
+  - enemyCount: 30
+    spawnDuration: 35
+    completionReward: 120
+    isBossWave: 0
+  - enemyCount: 20
+    spawnDuration: 35
+    completionReward: 150
+    isBossWave: 1

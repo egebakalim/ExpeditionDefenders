@@ -110,7 +110,9 @@ public static class TowerPolishRegression
         tester.StopAllCoroutines(); tester.enabled = false;
         foreach (var t in Object.FindObjectsByType<TowerAttack>(FindObjectsSortMode.None)) t.enabled = false;
         ClearEnemies();
-        Check(effects.TotalCount == 24 && effects.ActiveCount == 0, "Six cosmetic pools prewarmed four instances each");
+        foreach(var x in Wait(1.2f))yield return x;
+        int prewarmExpected=Mathf.Min(Field<PooledCombatEffect[]>(effects,"prewarmEffects").Length*Field<int>(effects,"prewarmPerEffect"),Field<int>(effects,"maxInstances"));
+        Check(effects.TotalCount == prewarmExpected && effects.ActiveCount == 0, "Configured cosmetic pools prewarm and return all initial test death effects");
         gold.AddGold(2000);
         var pointer = Object.FindFirstObjectByType<GroundPointer>(); pointer.enabled = false;
         typeof(GroundPointer).GetProperty("GroundNormal").SetValue(pointer, Vector3.up);
@@ -294,6 +296,10 @@ public static class TowerPolishRegression
         Check(recoilTransform.localPosition==Vector3.zero,"Cannon recoil recovers fully");Object.Destroy(recovery);
         foreach(var x in Wait(1.2f))yield return x;
         var effectPrefabs=AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/_Project/Prefabs/VFX"}).Select(id=>AssetDatabase.LoadAssetAtPath<PooledCombatEffect>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+        // Measure steady-state reuse after warming the requested concurrency. The
+        // configured prewarm may be smaller than a three-simultaneous-effect burst.
+        foreach(var prefab in effectPrefabs) for(int j=0;j<3;j++)effects.Play(prefab,new Vector3(0,2,-9),Quaternion.identity);
+        foreach(var x in Wait(1.3f))yield return x;
         int total=effects.TotalCount;
         for(int cycle=0;cycle<5;cycle++)
         {

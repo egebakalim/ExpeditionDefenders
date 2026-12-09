@@ -42,9 +42,16 @@ public static class TowerPolishBuilder
             pool = Object.FindFirstObjectByType<ProjectilePool>().gameObject.AddComponent<CombatEffectPool>();
         var serialized = new SerializedObject(pool);
         var list = serialized.FindProperty("prewarmEffects");
-        list.arraySize = effects.Count;
-        int index = 0;
-        foreach (var effect in effects.Values) list.GetArrayElementAtIndex(index++).objectReferenceValue = effect;
+        // Preserve other visual families, including independently pooled enemy death effects.
+        var prewarm = new List<PooledCombatEffect>();
+        for (int i = 0; i < list.arraySize; i++)
+        {
+            var existing = list.GetArrayElementAtIndex(i).objectReferenceValue as PooledCombatEffect;
+            if (existing != null && !prewarm.Contains(existing)) prewarm.Add(existing);
+        }
+        foreach (var effect in effects.Values) if (!prewarm.Contains(effect)) prewarm.Add(effect);
+        list.arraySize = prewarm.Count;
+        for (int i = 0; i < prewarm.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = prewarm[i];
         serialized.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(pool);
         // This existing example preview overlaps the example tower at the origin.

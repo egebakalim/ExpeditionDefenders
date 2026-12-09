@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -15,14 +14,20 @@ public class EnemyMovement : MonoBehaviour
     private float distanceTravelled;
     private bool initialized;
     private EnemyStatusEffects statusEffects;
+    private BossAbilityController bossAbility;
+    private float runtimeMoveSpeed;
 
-    public float BaseMoveSpeed => moveSpeed;
-    public float EffectiveMoveSpeed => moveSpeed *
-        (statusEffects != null ? statusEffects.MovementSpeedMultiplier : 1f);
+    public float BaseMoveSpeed => initialized
+        ? runtimeMoveSpeed
+        : moveSpeed;
+    public float EffectiveMoveSpeed => BaseMoveSpeed *
+        (statusEffects != null ? statusEffects.MovementSpeedMultiplier : 1f) *
+        (bossAbility != null ? bossAbility.MovementSpeedMultiplier : 1f);
 
     private void Awake()
     {
         statusEffects = GetComponent<EnemyStatusEffects>();
+        bossAbility = GetComponent<BossAbilityController>();
     }
 
     public bool HasReachedEnd { get; private set; }
@@ -44,6 +49,11 @@ public class EnemyMovement : MonoBehaviour
 
     public void Initialize(WaypointPath newPath)
     {
+        Initialize(newPath, moveSpeed);
+    }
+
+    public void Initialize(WaypointPath newPath, float newMoveSpeed)
+    {
         if (newPath == null || newPath.Count < 2)
         {
             Debug.LogError("Enemy requires a valid path.", this);
@@ -52,6 +62,7 @@ public class EnemyMovement : MonoBehaviour
         }
 
         path = newPath;
+        runtimeMoveSpeed = Mathf.Max(0.1f, newMoveSpeed);
         waypointIndex = 1;
         distanceTravelled = 0f;
 
@@ -59,6 +70,11 @@ public class EnemyMovement : MonoBehaviour
         initialized = true;
 
         transform.position = path.GetWaypoint(0);
+
+        Vector3 firstDirection = path.GetWaypoint(1) - transform.position;
+        firstDirection.y = 0f;
+        if (firstDirection.sqrMagnitude > 0.0001f)
+            transform.rotation = Quaternion.LookRotation(firstDirection);
     }
 
     private void Update()

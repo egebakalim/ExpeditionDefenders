@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TD_Cannon
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   towerName: Cannon Tower
+  towerId: cannon
   towerPrefab: {fileID: 4832711502821212219, guid: 8ea5688a04060424690bc6865af6b694, type: 3}
   previewPrefab: {fileID: 4832711502821212219, guid: 0efde94a28c554b01a393ec8cd06886a, type: 3}
   cost: 150

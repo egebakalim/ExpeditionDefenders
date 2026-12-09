@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62f5d535b02e647709182c1cb56526b4, type: 3}
+  m_Name: ET_ScorchedCanyon
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentTheme
+  displayName: Scorched Canyon
+  groundMaterial: {fileID: 2100000, guid: ae45cfa8db35743fd9f8cddd9124366c, type: 2}
+  roadMaterial: {fileID: 2100000, guid: 5271e8973b7274e809a9f5a0993592c0, type: 2}
+  boundaryMaterial: {fileID: 2100000, guid: 66b11b32f032c4f30bc4958834bb7c8e, type: 2}
+  roadEdgeColor: {r: 0.84, g: 0.82, b: 0.76, a: 1}
+  terrainVariation: 0.13
+  blockingVisuals:
+  - {fileID: 2805280754487632790, guid: 594a6f4830ce84ae5a00875dc03c5f49, type: 3}
+  - {fileID: 4567301879930282621, guid: dd61eac065ec7479684dd49c40cdf4a5, type: 3}
+  - {fileID: 2623176702357116711, guid: f0d02bb397cbd48b185a87e347d2bd46, type: 3}
+  - {fileID: 6771368432677390488, guid: 141d0aa4745ea4edcb06895ae9994560, type: 3}
+  - {fileID: 2610358619161286480, guid: 3fa962932480b4bc1825b97c2639f416, type: 3}
+  - {fileID: 409391598936773416, guid: 151e983e6f14e4e4081373b23b958302, type: 3}
+  - {fileID: 5550356150812020380, guid: e728e0f90f5f949899c367047d8943c1, type: 3}
+  decorations:
+  - {fileID: 8117155637067042965, guid: 39fa7b77bd2b24151af0b39b8895fa81, type: 3}
+  - {fileID: 6188110141969678057, guid: 090810592fb404286ae26f19f1e09ea3, type: 3}
+  - {fileID: 8505762962224761699, guid: f1df74e82d00d4f16bcab6de482f2733, type: 3}
+  - {fileID: 7778188889807812658, guid: db393655ba59d421da39cd3434e1307c, type: 3}
+  - {fileID: 1663894758873978562, guid: a9833310a3c8b46378d820c49fecfd6f, type: 3}
+  - {fileID: 1511707699121414403, guid: c93741b998441445db178314b5aa9881, type: 3}
+  framingVisuals:
+  - {fileID: 8564214607835438090, guid: 4a11e1b0b2f6d4ea5be303a2abec4a59, type: 3}
+  decorationCount: 205
+  decorationScale: {x: 0.65, y: 1.25}
+  framingCount: 48
+  framingScale: {x: 5.5, y: 8.5}
+  ambientSky: {r: 0.9137255, g: 0.78039217, b: 0.6392157, a: 1}
+  ambientEquator: {r: 0.70980394, g: 0.5882353, b: 0.46666667, a: 1}
+  ambientGround: {r: 0.4745098, g: 0.38039216, b: 0.3254902, a: 1}
+  sunlight: {r: 1, g: 0.8901961, b: 0.68235296, a: 1}
+  background: {r: 0.79607844, g: 0.6313726, b: 0.5137255, a: 1}
+  masonryTint: {r: 1, g: 0.8235294, b: 0.6313726, a: 1}
+  endpointDressing: {fileID: 3170752940138491873, guid: 0b364b2baadf34657a8b594eb7de4591, type: 3}
+  atmosphere: {fileID: 1323975831330098088, guid: 49cea674496dd4d9ea369297ebeadcc2, type: 3}
+  atmosphereHeight: 1.1

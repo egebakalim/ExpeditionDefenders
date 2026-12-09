@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -11,6 +10,7 @@ public class GoldManager : MonoBehaviour
     [SerializeField, Min(0)]
     private int startingGold = 350;
 
+    [Tooltip("Fallback reward for legacy SpawnEnemy() calls without EnemyData.")]
     [SerializeField, Min(0)]
     private int goldPerKill = 10;
 
@@ -37,20 +37,20 @@ public class GoldManager : MonoBehaviour
             return;
         }
 
-        enemySpawner.EnemyKilled += HandleEnemyKilled;
+        enemySpawner.EnemyKilledWithReward += HandleEnemyKilled;
     }
 
     private void OnDisable()
     {
         if (enemySpawner != null)
         {
-            enemySpawner.EnemyKilled -= HandleEnemyKilled;
+            enemySpawner.EnemyKilledWithReward -= HandleEnemyKilled;
         }
     }
 
-    private void HandleEnemyKilled()
+    private void HandleEnemyKilled(int? reward)
     {
-        AddGold(goldPerKill);
+        AddGold(reward ?? goldPerKill);
     }
 
     public bool CanAfford(int amount)

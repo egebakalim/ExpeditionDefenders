@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 930b07c3fb6624fc78dc8a152c188904, type: 3}
+  m_Name: ER_Standard
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyRoster
+  enemies:
+  - {fileID: 11400000, guid: 440402dc84c9341738436a6d5dec2ede, type: 2}
+  - {fileID: 11400000, guid: e1f468512e3464bdf886bca1d5accf10, type: 2}
+  - {fileID: 11400000, guid: 23c540ce2c7e24392af288a42a126338, type: 2}
+  - {fileID: 11400000, guid: 2bf6d7c5513604e75b1c5a03a3828c94, type: 2}

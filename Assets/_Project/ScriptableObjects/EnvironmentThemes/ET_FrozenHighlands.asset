@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62f5d535b02e647709182c1cb56526b4, type: 3}
+  m_Name: ET_FrozenHighlands
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentTheme
+  displayName: Frozen Highlands
+  groundMaterial: {fileID: 2100000, guid: abba49fc17d9b4743994d688b3c43503, type: 2}
+  roadMaterial: {fileID: 2100000, guid: 0102f7a1b10664c23aac690a8a02f0e8, type: 2}
+  boundaryMaterial: {fileID: 2100000, guid: 133a46023842343aebeda8d896d027d0, type: 2}
+  roadEdgeColor: {r: 0.81, g: 0.88, b: 0.94, a: 1}
+  terrainVariation: 0.12
+  blockingVisuals:
+  - {fileID: 4894829463968465770, guid: 644df039621ba4cc3a6677995dd8a4c9, type: 3}
+  - {fileID: 3031946639709224032, guid: 065fc6e89f9d64568a2c3eb049355ca2, type: 3}
+  - {fileID: 2039840340148943240, guid: ec50e0b8a3bfb46c3acbeeca5dc0f703, type: 3}
+  - {fileID: 9146769252011040795, guid: 46846414a974f4d5ea13cffb4c577643, type: 3}
+  - {fileID: 2793515090003623391, guid: 722a08edb55a6488891c454c47a9f63d, type: 3}
+  - {fileID: 8340712537472656229, guid: 6f5017783a1a9497eb83c25c36450f83, type: 3}
+  decorations:
+  - {fileID: 2803915502945627310, guid: a486a70f0f39e4ad99531b7c3799c4b3, type: 3}
+  - {fileID: 2758177779264758044, guid: 766d30b741d9a4bf3b75b2e1bc31030f, type: 3}
+  - {fileID: 6365370640867436122, guid: 316a165ab16d94fb7ab7b3e2a1e67d52, type: 3}
+  - {fileID: 5399493034112701858, guid: f6abab01fb4384abea76385097068958, type: 3}
+  framingVisuals:
+  - {fileID: 7050649678747890254, guid: 05ff4ae1f91f64a51ae9bdd243ea65a8, type: 3}
+  - {fileID: 4894829463968465770, guid: 644df039621ba4cc3a6677995dd8a4c9, type: 3}
+  decorationCount: 235
+  decorationScale: {x: 0.65, y: 1.25}
+  framingCount: 60
+  framingScale: {x: 4.5, y: 7}
+  ambientSky: {r: 0.7372549, g: 0.8235294, b: 0.9137255, a: 1}
+  ambientEquator: {r: 0.56078434, g: 0.6627451, b: 0.74509805, a: 1}
+  ambientGround: {r: 0.39607844, g: 0.48235294, b: 0.5803922, a: 1}
+  sunlight: {r: 0.8666667, g: 0.93333334, b: 1, a: 1}
+  background: {r: 0.627451, g: 0.7372549, b: 0.8117647, a: 1}
+  masonryTint: {r: 0.76862746, g: 0.8901961, b: 1, a: 1}
+  endpointDressing: {fileID: 3817143516025289234, guid: 94b36fe866e1b4ef58fef1d826a68596, type: 3}
+  atmosphere: {fileID: 2605747433055228155, guid: 718f84a2818454800a4a6a9b41dc98b6, type: 3}
+  atmosphereHeight: 7

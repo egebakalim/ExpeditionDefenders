@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -21,6 +20,7 @@ public class TowerAttack : MonoBehaviour
     private TowerInstance instance;
     private TowerTargeting targeting;
     private ITowerAttackBehaviour attackBehaviour;
+    private WarBannerAura supportAura;
 
     private float attackTimer;
     private float searchTimer;
@@ -28,7 +28,9 @@ public class TowerAttack : MonoBehaviour
     public TowerData Data => towerData;
     public float EffectiveDamage => instance != null ? instance.Damage : towerData.Damage;
     public float EffectiveRange => instance != null ? instance.AttackRange : towerData.AttackRange;
-    public float EffectiveCooldown => instance != null ? instance.AttackCooldown : towerData.AttackCooldown;
+    private float BaseCooldown => instance != null ? instance.AttackCooldown : towerData.AttackCooldown;
+    public float AttackSpeedMultiplier => supportAura != null ? 1f : WarBannerAura.GetAttackSpeedMultiplier(instance);
+    public float EffectiveCooldown => BaseCooldown / AttackSpeedMultiplier;
 
     public event Action<EnemyHealth> TargetAcquired;
     public event Action<EnemyHealth> AttackSucceeded;
@@ -37,6 +39,7 @@ public class TowerAttack : MonoBehaviour
     {
         instance = GetComponent<TowerInstance>();
         targeting = GetComponent<TowerTargeting>();
+        supportAura = GetComponent<WarBannerAura>();
 
         attackBehaviour =
             GetComponent<ITowerAttackBehaviour>();
@@ -51,7 +54,7 @@ public class TowerAttack : MonoBehaviour
             return;
         }
 
-        if (attackBehaviour == null)
+        if (attackBehaviour == null && supportAura == null)
         {
             Debug.LogError(
                 "Tower requires an attack behaviour.",
@@ -65,11 +68,12 @@ public class TowerAttack : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
-        if (deltaTime <= 0f || (instance != null && !instance.CanOperate))
+        if (supportAura != null || deltaTime <= 0f ||
+            (instance != null && !instance.CanOperate))
             return;
 
         attackTimer = Mathf.Max(
-            0f, attackTimer - deltaTime);
+            0f, attackTimer - deltaTime * AttackSpeedMultiplier);
 
         searchTimer = Mathf.Max(
             0f, searchTimer - deltaTime);
@@ -93,7 +97,8 @@ public class TowerAttack : MonoBehaviour
 
         if (Attack(target))
         {
-            attackTimer = EffectiveCooldown;
+            // Store remaining cooldown in base-speed seconds.
+            attackTimer = BaseCooldown;
         }
         else
         {

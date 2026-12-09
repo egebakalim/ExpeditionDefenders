@@ -75,7 +75,7 @@ public class TowerManagementUI : MonoBehaviour
         {
             titleLabel.text = "TOWER MANAGEMENT";
             hintLabel.text = gameManager.CurrentState == GameState.Defeat ? "Expedition ended.\nThe castle has fallen." :
-                "Select a constructed tower\nto inspect, upgrade or sell it.\n\nBUILD  1 Archer · 2 Cannon · 3 Frost\nB  Archer shortcut\n\nU  Upgrade selected tower\nDelete  Sell selected tower\nEscape / right-click  Cancel";
+                "Select a constructed tower\nto inspect, upgrade or sell it.\n\nBUILD  1 Archer · 2 Cannon · 3 Frost\n4 Arcane · 5 War Banner · 6 Storm\nB  Archer shortcut\n\nU  Upgrade selected tower\nDelete  Sell selected tower\nEscape / right-click  Cancel";
             upgradeButton.interactable = false; sellButton.interactable = false;
             return;
         }
@@ -84,6 +84,14 @@ public class TowerManagementUI : MonoBehaviour
         statsLabel.text = $"Damage       {tower.Damage:0.##}\nRange          {tower.AttackRange:0.##}\nAttacks/sec  {tower.AttacksPerSecond:0.##}";
         var next = tower.NextUpgrade;
         nextLabel.text = next != null ? $"NEXT · LEVEL {tower.Level + 1}\nDamage   {tower.Damage:0.##} → {next.Damage:0.##}\nRange      {tower.AttackRange:0.##} → {next.AttackRange:0.##}\nRate         {tower.AttacksPerSecond:0.##} → {next.AttacksPerSecond:0.##} /sec" : "MAX LEVEL\nThis tower is fully upgraded.";
+        var aura = tower.GetComponent<WarBannerAura>();
+        if (aura != null)
+        {
+            statsLabel.text = $"Support radius  {aura.Radius:0.##}\nAttack speed   +{aura.AttackSpeedBonus:P0}\nStrongest bonus wins";
+            nextLabel.text = next != null
+                ? $"NEXT · LEVEL {tower.Level + 1}\nRadius  {aura.Radius:0.##} → {next.AttackRange:0.##}\nSpeed  +{aura.AttackSpeedBonus:P0} → +{aura.BonusForLevel(tower.Level + 1):P0}"
+                : "MAX LEVEL\nThis tower is fully upgraded.";
+        }
         upgradeLabel.text = next != null ? "UPGRADE · " + next.Cost + " GOLD  [U]" : "MAX LEVEL";
         sellLabel.text = "SELL · " + tower.SellValue + " GOLD";
         upgradeButton.interactable = tower.CanUpgrade;

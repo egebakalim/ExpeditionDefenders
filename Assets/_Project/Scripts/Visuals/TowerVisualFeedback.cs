@@ -16,6 +16,7 @@ public class TowerVisualFeedback : MonoBehaviour
     private TowerAttack attack;
     private CombatEffectPool effectPool;
     private EnemyHealth target;
+    private EnemyVisualFeedback targetVisual;
     private uint targetLife;
     private Vector3 recoilRest;
     private Vector3 crystalRest;
@@ -52,6 +53,7 @@ public class TowerVisualFeedback : MonoBehaviour
     private void PrepareShot(EnemyHealth enemy)
     {
         target = enemy;
+        targetVisual = enemy.GetComponent<EnemyVisualFeedback>();
         targetLife = enemy.LifeVersion;
         Aim(true);
     }
@@ -84,7 +86,7 @@ public class TowerVisualFeedback : MonoBehaviour
     {
         if (yawPivot == null || target == null || !target.isActiveAndEnabled ||
             target.IsDead || target.LifeVersion != targetLife) return;
-        Vector3 aimPoint = target.transform.position + Vector3.up;
+        Vector3 aimPoint = targetVisual != null ? targetVisual.ImpactPosition : target.transform.position + Vector3.up;
         Vector3 direction = aimPoint - yawPivot.position;
         direction.y = 0;
         if (direction.sqrMagnitude < .0001f) return;

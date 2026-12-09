@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TD_Frost
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   towerName: Frost Tower
+  towerId: frost
   towerPrefab: {fileID: 8816525435501133831, guid: aad013ea0ac8747b09aecb6ff834c08e, type: 3}
   previewPrefab: {fileID: 8812873567602828589, guid: b7f410a8c225c44a5b10f4380e1e1efe, type: 3}
   cost: 120

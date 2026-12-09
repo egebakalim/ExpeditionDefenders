@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -8,14 +7,21 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField, Min(1f)]
     private float maxHealth = 100f;
 
-    public float MaxHealth => maxHealth;
+    // Keep the prefab default separate from the current spawn's health.
+    private float runtimeMaxHealth;
+    private bool initialized;
+    private BossAbilityController bossAbility;
+
+    public float MaxHealth => initialized
+        ? runtimeMaxHealth
+        : Mathf.Max(1f, maxHealth);
 
     public float CurrentHealth { get; private set; }
 
     public bool IsDead => CurrentHealth <= 0f;
 
     public float HealthPercentage =>
-        CurrentHealth / maxHealth;
+        CurrentHealth / MaxHealth;
 
     public uint LifeVersion { get; private set; }
 
@@ -24,7 +30,10 @@ public class EnemyHealth : MonoBehaviour
 
     private void Awake()
     {
-        ResetHealth();
+        bossAbility = GetComponent<BossAbilityController>();
+        // A pooled enemy can be initialized before its first Awake.
+        if (!initialized)
+            ResetHealth();
     }
 
     public void TakeDamage(float damage)
@@ -32,12 +41,17 @@ public class EnemyHealth : MonoBehaviour
         if (IsDead || damage <= 0f)
             return;
 
+        // Resistance is evaluated on impact, not when a tower fires.
+        float multiplier = bossAbility != null
+            ? bossAbility.IncomingDamageMultiplier : 1f;
+
+        uint damageLifeVersion = LifeVersion;
         CurrentHealth = Mathf.Max(
-            CurrentHealth - damage, 0f);
+            CurrentHealth - damage * multiplier, 0f);
 
         OnHealthChanged?.Invoke(this);
 
-        if (IsDead)
+        if (LifeVersion == damageLifeVersion && IsDead)
         {
             Die();
         }
@@ -50,9 +64,15 @@ public class EnemyHealth : MonoBehaviour
 
     public void ResetHealth()
     {
-        LifeVersion++;
+        ResetHealth(maxHealth);
+    }
 
-        CurrentHealth = maxHealth;
+    public void ResetHealth(float newMaxHealth)
+    {
+        runtimeMaxHealth = Mathf.Max(1f, newMaxHealth);
+        initialized = true;
+        LifeVersion++;
+        CurrentHealth = runtimeMaxHealth;
 
         OnHealthChanged?.Invoke(this);
     }

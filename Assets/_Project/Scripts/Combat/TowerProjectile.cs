@@ -16,6 +16,7 @@ public class TowerProjectile : MonoBehaviour
 
     private EnemyHealth target;
     private EnemyMovement targetMovement;
+    private EnemyVisualFeedback targetVisual;
     private uint targetLifeVersion;
 
     private float damage;
@@ -40,6 +41,7 @@ public class TowerProjectile : MonoBehaviour
     {
         target = newTarget;
         targetMovement = target != null ? target.GetComponent<EnemyMovement>() : null;
+        targetVisual = target != null ? target.GetComponent<EnemyVisualFeedback>() : null;
 
         targetLifeVersion = target != null
             ? target.LifeVersion
@@ -58,7 +60,7 @@ public class TowerProjectile : MonoBehaviour
         transform.position = origin;
         if (target != null)
         {
-            Vector3 direction = target.transform.position + Vector3.up * targetHeight - origin;
+            Vector3 direction = TargetPosition() - origin;
             if (direction.sqrMagnitude > .0001f)
                 transform.rotation = Quaternion.LookRotation(direction);
         }
@@ -88,9 +90,7 @@ public class TowerProjectile : MonoBehaviour
             return;
         }
 
-        Vector3 targetPosition =
-            target.transform.position +
-            Vector3.up * targetHeight;
+        Vector3 targetPosition = TargetPosition();
 
         Vector3 direction =
             targetPosition - transform.position;
@@ -119,6 +119,9 @@ public class TowerProjectile : MonoBehaviour
             movementStep);
     }
 
+    private Vector3 TargetPosition() => targetVisual != null ? targetVisual.ImpactPosition :
+        target.transform.position + Vector3.up * targetHeight;
+
     private bool IsTargetValid()
     {
         return target != null &&
@@ -146,6 +149,7 @@ public class TowerProjectile : MonoBehaviour
 
         target = null;
         targetMovement = null;
+        targetVisual = null;
         impactCallback = null;
         releaseCallback = null;
 

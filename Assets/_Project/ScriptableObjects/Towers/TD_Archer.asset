@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TD_Archer
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   towerName: Archer Tower
+  towerId: archer
   towerPrefab: {fileID: 4832711502821212219, guid: c7520b140fe99451897a6203ac4b9c1f, type: 3}
   previewPrefab: {fileID: 4181253501444946100, guid: c6a465921bf8042f18deab4282d0e8cd, type: 3}
   cost: 100

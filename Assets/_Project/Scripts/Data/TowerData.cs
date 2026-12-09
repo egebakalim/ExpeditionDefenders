@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -9,6 +8,8 @@ public class TowerData : ScriptableObject
 {
     [Header("Identity")]
     [SerializeField] private string towerName = "Archer Tower";
+    [Tooltip("Permanent save ID. Set once; do not rename after release.")]
+    [SerializeField] private string towerId = "";
 
     [Header("Prefabs")]
     [SerializeField] private GameObject towerPrefab;
@@ -46,6 +47,7 @@ public class TowerData : ScriptableObject
     }
 
     public string TowerName => towerName;
+    public string TowerId => towerId;
 
     public GameObject TowerPrefab => towerPrefab;
 

@@ -66,8 +66,10 @@ public static class TowerManagementRegression
     {double until=(real?EditorApplication.timeSinceStartup:Time.timeAsDouble)+seconds;while((real?EditorApplication.timeSinceStartup:Time.timeAsDouble)<until)yield return null;}
     static void MouseAt(Vector2 p,bool down=false,bool right=false)
     {InputSystem.QueueStateEvent(Mouse.current,new MouseState{position=p,buttons=(ushort)((down?1:0)|(right?2:0))});}
+    static IEnumerable InputFrames(int count)
+    {int start=Time.frameCount;while(Time.frameCount-start<count)yield return null;}
     static IEnumerable Click(Vector2 p,bool right=false)
-    {MouseAt(p,!right,right);foreach(var x in Wait(.08f))yield return x;MouseAt(p);foreach(var x in Wait(.1f))yield return x;}
+    {MouseAt(p,!right,right);foreach(var x in InputFrames(3))yield return x;MouseAt(p);foreach(var x in InputFrames(3))yield return x;}
     static void KeyDown(Key key)=>InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState(key));
     static void KeyUp()=>InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState());
     static TowerData Data(string kind)=>AssetDatabase.LoadAssetAtPath<TowerData>("Assets/_Project/ScriptableObjects/Towers/TD_"+kind+".asset");
@@ -262,8 +264,8 @@ public static class TowerManagementRegression
         foreach(var t in new[]{archer,cannon,frost})
         {int refund=t.SellValue;beforeUI=gold.CurrentGold;Check(t.TrySell()&&!t.TrySell()&&gold.CurrentGold==beforeUI+refund,t.Data.TowerName+" max-level refund exactly"+refund+" once");}
         var baseSeller=Build("Archer");selection.Select(baseSeller);foreach(var x in Wait(.04f))yield return x;
-        beforeUI=gold.CurrentGold;foreach(var x in Click(ButtonPoint(sell)))yield return x;
-        Check(gold.CurrentGold==beforeUI+70&&selection.SelectedTower==null,"Real Sell button refunds L1 Archer exactly70 and clears selection");
+        Canvas.ForceUpdateCanvases();beforeUI=gold.CurrentGold;foreach(var x in Click(ButtonPoint(sell)))yield return x;
+        Check(gold.CurrentGold==beforeUI+70&&selection.SelectedTower==null,"Real Sell button refunds L1 Archer exactly70 and clears selection (gold"+gold.CurrentGold+", expected"+(beforeUI+70)+")");
         var blocked=Build("Archer");selection.Select(blocked);placement.BeginPlacement(Data("Cannon"));Time.timeScale=0;beforeUI=gold.CurrentGold;count=towers.Count;
         foreach(var x in Wait(.1f,true))yield return x;
         Check(!blocked.TryUpgrade()&&!blocked.TrySell()&&gold.CurrentGold==beforeUI&&!placement.IsPlacing,"Pause rejects upgrade/sale and cancels construction");

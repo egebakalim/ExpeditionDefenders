@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62f5d535b02e647709182c1cb56526b4, type: 3}
+  m_Name: ET_EmeraldForest
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentTheme
+  displayName: Emerald Forest
+  groundMaterial: {fileID: 2100000, guid: 1a533ab999aa54ae78b24ae1c8599be3, type: 2}
+  roadMaterial: {fileID: 2100000, guid: ccfec25ee71e44fc5a0e439edd6de3b1, type: 2}
+  boundaryMaterial: {fileID: 2100000, guid: d8680d9dc44cf405285d4b9326aaa829, type: 2}
+  roadEdgeColor: {r: 0.84, g: 0.82, b: 0.76, a: 1}
+  terrainVariation: 0.13
+  blockingVisuals:
+  - {fileID: 3229784521856820920, guid: 9c7efe7547cdb4d7e91024ba2b142d3e, type: 3}
+  - {fileID: 633668059935144621, guid: 3a0ad19d990a84a2db04d1b8eb3aa2a0, type: 3}
+  - {fileID: 8719745052602647786, guid: c47d57aa4cc3e4b88a93cdb7b7513b1a, type: 3}
+  - {fileID: 4497744591913137184, guid: 19f35ef4d339e4607b43341c03604451, type: 3}
+  - {fileID: 3895394002286588378, guid: abcffa9e11d894a83b08cc439032e1aa, type: 3}
+  decorations:
+  - {fileID: 8000888239355729826, guid: 3636df4823a4c4a8891c8e8b5e9294dd, type: 3}
+  - {fileID: 3816634566192500525, guid: 5066dd27c8b0b4803802242f8a8c22bd, type: 3}
+  - {fileID: 4921017355172900911, guid: 7a26412e2a3c749b5bd751f531b41057, type: 3}
+  - {fileID: 3215331233948531790, guid: e083b4bfe93a946dab86a43f1fbfb4cc, type: 3}
+  - {fileID: 1248769765164166762, guid: 586cbc21c04134894b123bc205cce274, type: 3}
+  - {fileID: 7857373678720475787, guid: 176b8915fcb8e4671a7d1b652c446ef5, type: 3}
+  - {fileID: 8207788955131113004, guid: 9ffab687bbade49c29bf49b8e5972bb2, type: 3}
+  - {fileID: 6789018768416312644, guid: 1ccf432ffb955473593acb48314f859e, type: 3}
+  - {fileID: 8000888239355729826, guid: 3636df4823a4c4a8891c8e8b5e9294dd, type: 3}
+  - {fileID: 3816634566192500525, guid: 5066dd27c8b0b4803802242f8a8c22bd, type: 3}
+  - {fileID: 4921017355172900911, guid: 7a26412e2a3c749b5bd751f531b41057, type: 3}
+  - {fileID: 3215331233948531790, guid: e083b4bfe93a946dab86a43f1fbfb4cc, type: 3}
+  - {fileID: 8000888239355729826, guid: 3636df4823a4c4a8891c8e8b5e9294dd, type: 3}
+  - {fileID: 3816634566192500525, guid: 5066dd27c8b0b4803802242f8a8c22bd, type: 3}
+  - {fileID: 1042399680187501887, guid: cf65dae098e5741fdaa1c2d942084786, type: 3}
+  - {fileID: 4110251340704065531, guid: 8642c2b5e1bd94eb49606a6444ad32ad, type: 3}
+  framingVisuals:
+  - {fileID: 3229784521856820920, guid: 9c7efe7547cdb4d7e91024ba2b142d3e, type: 3}
+  - {fileID: 633668059935144621, guid: 3a0ad19d990a84a2db04d1b8eb3aa2a0, type: 3}
+  - {fileID: 8719745052602647786, guid: c47d57aa4cc3e4b88a93cdb7b7513b1a, type: 3}
+  decorationCount: 330
+  decorationScale: {x: 0.65, y: 1.25}
+  framingCount: 64
+  framingScale: {x: 3, y: 5}
+  ambientSky: {r: 0.7490196, g: 0.84313726, b: 0.84313726, a: 1}
+  ambientEquator: {r: 0.54509807, g: 0.6156863, b: 0.54901963, a: 1}
+  ambientGround: {r: 0.3882353, g: 0.4392157, b: 0.3647059, a: 1}
+  sunlight: {r: 1, g: 0.95686275, b: 0.8509804, a: 1}
+  background: {r: 0.6745098, g: 0.78431374, b: 0.7372549, a: 1}
+  masonryTint: {r: 0.9529412, g: 1, b: 0.9137255, a: 1}
+  endpointDressing: {fileID: 1893711633610511981, guid: e8552b6fbf6094ec7bf40123139b366a, type: 3}
+  atmosphere: {fileID: 0}
+  atmosphereHeight: 7

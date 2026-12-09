@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9f332c4a1b144c5bc624be3fbd917a, type: 3}
+  m_Name: BR_BossTest
+  m_EditorClassIdentifier: Assembly-CSharp::BossRoster
+  bosses:
+  - waveNumber: 5
+    enemyData: {fileID: 11400000, guid: b2edeb34977634cdc9dc74ef45a09047, type: 2}
+    ability: 0
+    reinforcementData: {fileID: 11400000, guid: 440402dc84c9341738436a6d5dec2ede, type: 2}
+    summonCount: 2
+    abilityInterval: 8
+    burstDuration: 2
+    speedMultiplier: 1.6
+    damageResistance: 0.25
+    castleDamage: 5
+  - waveNumber: 10
+    enemyData: {fileID: 11400000, guid: 4d3416ccd6931449cb974aeed40db725, type: 2}
+    ability: 1
+    reinforcementData: {fileID: 0}
+    summonCount: 2
+    abilityInterval: 6
+    burstDuration: 2
+    speedMultiplier: 1.6
+    damageResistance: 0.25
+    castleDamage: 8
+  - waveNumber: 15
+    enemyData: {fileID: 11400000, guid: 3839a3275fa5140aba8f4db1ed189a9f, type: 2}
+    ability: 2
+    reinforcementData: {fileID: 0}
+    summonCount: 2
+    abilityInterval: 8
+    burstDuration: 2
+    speedMultiplier: 1.6
+    damageResistance: 0.25
+    castleDamage: 10
+  - waveNumber: 20
+    enemyData: {fileID: 11400000, guid: 8c78dabf31b944f229e19afa37936505, type: 2}
+    ability: 3
+    reinforcementData: {fileID: 11400000, guid: e1f468512e3464bdf886bca1d5accf10, type: 2}
+    summonCount: 3
+    abilityInterval: 8
+    burstDuration: 2
+    speedMultiplier: 1.6
+    damageResistance: 0.25
+    castleDamage: 20
