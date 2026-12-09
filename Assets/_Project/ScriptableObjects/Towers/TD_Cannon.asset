@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7433a66506b1d41b087e78e87374bc5e, type: 3}
+  m_Name: TD_Cannon
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  towerName: Cannon Tower
+  towerPrefab: {fileID: 4832711502821212219, guid: 8ea5688a04060424690bc6865af6b694, type: 3}
+  previewPrefab: {fileID: 4832711502821212219, guid: 0efde94a28c554b01a393ec8cd06886a, type: 3}
+  cost: 150
+  footprint: {x: 2.5, y: 2.5}
+  damage: 50
+  attackRange: 6
+  attacksPerSecond: 0.5
+  upgrades:
+  - cost: 110
+    damage: 70
+    attackRange: 6.5
+    attacksPerSecond: 0.55
+  - cost: 175
+    damage: 100
+    attackRange: 7
+    attacksPerSecond: 0.65

@@ -100,6 +100,7 @@ public class EnemySpawner : MonoBehaviour
         EnemyHealth health =
             enemy.GetComponent<EnemyHealth>();
 
+        enemy.GetComponent<EnemyStatusEffects>()?.ClearEffects();
         health.ResetHealth();
         enemy.Initialize(path);
 

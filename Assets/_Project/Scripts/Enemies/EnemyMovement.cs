@@ -14,6 +14,16 @@ public class EnemyMovement : MonoBehaviour
     private int waypointIndex;
     private float distanceTravelled;
     private bool initialized;
+    private EnemyStatusEffects statusEffects;
+
+    public float BaseMoveSpeed => moveSpeed;
+    public float EffectiveMoveSpeed => moveSpeed *
+        (statusEffects != null ? statusEffects.MovementSpeedMultiplier : 1f);
+
+    private void Awake()
+    {
+        statusEffects = GetComponent<EnemyStatusEffects>();
+    }
 
     public bool HasReachedEnd { get; private set; }
 
@@ -62,7 +72,7 @@ public class EnemyMovement : MonoBehaviour
     private void MoveAlongPath()
     {
         float remainingMovement =
-            moveSpeed * Time.deltaTime;
+            EffectiveMoveSpeed * Time.deltaTime;
 
         while (remainingMovement > 0f && !HasReachedEnd)
         {

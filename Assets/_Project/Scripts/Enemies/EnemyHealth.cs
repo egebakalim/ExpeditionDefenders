@@ -17,6 +17,8 @@ public class EnemyHealth : MonoBehaviour
     public float HealthPercentage =>
         CurrentHealth / maxHealth;
 
+    public uint LifeVersion { get; private set; }
+
     public event Action<EnemyHealth> OnHealthChanged;
     public event Action<EnemyHealth> OnDied;
 
@@ -48,6 +50,8 @@ public class EnemyHealth : MonoBehaviour
 
     public void ResetHealth()
     {
+        LifeVersion++;
+
         CurrentHealth = maxHealth;
 
         OnHealthChanged?.Invoke(this);
