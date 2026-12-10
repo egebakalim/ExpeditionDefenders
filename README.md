@@ -8,7 +8,7 @@ A 3D roguelite tower defense game built with **Unity 6.3 LTS, URP and C#**. Defe
 
 The portfolio build is published as **[v1.0.0-rc.1 — prerelease](https://github.com/egebakalim/ExpeditionDefenders/releases/tag/v1.0.0-rc.1)** while Windows and human audiovisual acceptance remain pending.
 
-- **[Download macOS Universal ZIP](https://github.com/egebakalim/ExpeditionDefenders/releases/download/v1.0.0-rc.1/ExpeditionDefenders-v1.0.0-macOS.zip)** — Apple Silicon + Intel, Mono, non-Development; 50.75 MB. Tested on Apple Silicon; Intel execution is pending. [SHA-256 checksums](https://github.com/egebakalim/ExpeditionDefenders/releases/download/v1.0.0-rc.1/SHA256SUMS.txt).
+- **[Download macOS Universal ZIP](https://github.com/egebakalim/ExpeditionDefenders/releases/download/v1.0.0-rc.1/ExpeditionDefenders-v1.0.0-macOS.zip)** — Apple Silicon + Intel, Mono, non-Development; 50.73 MB. Tested on Apple Silicon; Intel execution is pending. [SHA-256 checksums](https://github.com/egebakalim/ExpeditionDefenders/releases/download/v1.0.0-rc.1/SHA256SUMS.txt).
 - Extract the entire folder and launch `ExpeditionDefenders.app`. The bundle is ad-hoc signed, **not Developer ID signed or notarized**; downloaded copies may be blocked by Gatekeeper. See [Apple's guidance](https://support.apple.com/en-us/102445).
 - **Windows download is unavailable:** the installed Editor lacks Windows Build Support. Follow the [Windows build and acceptance instructions](docs/WINDOWS_ACCEPTANCE.md). Windows execution and 1080p/60 FPS acceptance require actual Windows hardware.
 

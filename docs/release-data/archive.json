@@ -1,7 +1,7 @@
 {
   "archive": "ExpeditionDefenders-v1.0.0-macOS.zip",
-  "bytes": 50747178,
-  "sha256": "4e02860c4fb211ff4cad2269826959f813e986276fae9d33f814944eb06282d0",
+  "bytes": 50726466,
+  "sha256": "4867228771c582d336e43eca628b23a504344836dda453198fb00bab6ef68ebd",
   "zipCRC": "passed",
   "executableMode": "0o100755",
   "productionVerificationDriverPresent": false,
@@ -9,5 +9,6 @@
     "x86_64",
     "arm64"
   ],
-  "signing": "ad-hoc; no Developer ID/notarization"
+  "signing": "ad-hoc; no Developer ID/notarization",
+  "entries": 563
 }

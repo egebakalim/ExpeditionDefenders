@@ -37,10 +37,10 @@ The open working Editor was left intact. A filesystem clone with the same Assets
 Distribution:
 
 - App: `Builds/macOS/ExpeditionDefenders.app`.
-- ZIP: `Builds/ExpeditionDefenders-v1.0.0-macOS.zip`, **50,747,178 bytes** (50.75 MB decimal).
-- SHA-256: `4e02860c4fb211ff4cad2269826959f813e986276fae9d33f814944eb06282d0`.
+- ZIP: `Builds/ExpeditionDefenders-v1.0.0-macOS.zip`, **50,726,466 bytes** (50.73 MB decimal).
+- SHA-256: `4867228771c582d336e43eca628b23a504344836dda453198fb00bab6ef68ebd`.
 - Checksums: `Builds/SHA256SUMS.txt`; [archive manifest](release-data/archive.json).
-- Archive holds the complete bundle plus installation instructions and licenses, 611 entries. ZIP CRC checks passed. Info.plist's actual executable, UnityPlayer, Mono runtime and managed/data payload are present. Executable mode is 0755. `ditto` packaging preserves the bundle; extracted bundle signature verification passed.
+- Archive holds the complete bundle plus installation instructions and licenses, 563 entries. ZIP CRC checks passed. Info.plist's actual executable, UnityPlayer, Mono runtime and managed/data payload are present. Executable mode is 0755. `ditto` packaging preserves the bundle; extracted bundle signature verification passed.
 - `lipo` confirmed x86_64 and arm64. Only Apple Silicon execution was tested. The production Assembly-CSharp contains no standalone verification-driver type.
 - `codesign --verify --deep --strict` passed for source and extracted bundles. Signature is **ad-hoc**, with no Developer ID or notarization. Download quarantine/Gatekeeper behavior was not certified; see [Apple's guidance](https://support.apple.com/en-us/102445). No system-wide security bypass is recommended.
 
