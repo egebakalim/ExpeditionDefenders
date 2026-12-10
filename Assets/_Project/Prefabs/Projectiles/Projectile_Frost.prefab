@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 2722012255077640632}
   - component: {fileID: 4905828356722187582}
   - component: {fileID: 3824931499126423695}
+  - component: {fileID: 4142531389885180815}
   m_Layer: 2
   m_Name: Projectile_Frost
   m_TagString: Untagged
@@ -236,6 +237,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileVisuals
   impactEffect: {fileID: 5394999683647460439, guid: eccd3dd75172b4389847003a3693e865, type: 3}
+--- !u!114 &4142531389885180815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4513459119429702088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a3dfa0134a354bf2adb40e80e372a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileAudioFeedback
+  impactCue: 5
 --- !u!1 &8390387731072703622
 GameObject:
   m_ObjectHideFlags: 0

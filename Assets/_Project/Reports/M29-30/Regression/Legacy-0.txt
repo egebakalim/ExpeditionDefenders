@@ -1,0 +1,103 @@
+PASS EnemySpawnTester retained and actually spawning pooled enemies
+PASS No active preplaced free combat towers
+PASS Exactly one Input System EventSystem
+PASS Initial/event-driven gold label matches GoldManager
+PASS Key 1 selects Archer
+PASS Actual ground pointer reaches valid Archer site
+PASS Archer construction range matches base range
+PASS Archer mouse construction spends 100
+PASS Construction click does not also select the new tower
+PASS Archer Tower L1: damage25, range7, rate1
+PASS Archer exact footprint retained
+PASS Right click cancels construction and range
+Archer initial base projection hit SelectionCollider on Archer Tower
+PASS Archer selected by actual camera raycast with correct range
+PASS Key 2 selects Cannon
+PASS Actual ground pointer reaches valid Cannon site
+PASS Cannon construction range matches base range
+PASS Cannon mouse construction spends 150
+PASS Construction click does not also select the new tower
+PASS Cannon Tower L1: damage50, range6, rate0.5
+PASS Cannon exact footprint retained
+PASS Right click cancels construction and range
+Cannon initial base projection hit SelectionCollider on Cannon Tower
+PASS Cannon selected by actual camera raycast with correct range
+PASS Key 3 selects Frost
+PASS Actual ground pointer reaches valid Frost site
+PASS Frost construction range matches base range
+PASS Frost mouse construction spends 120
+PASS Construction click does not also select the new tower
+PASS Frost Tower L1: damage10, range6, rate1
+PASS Frost exact footprint retained
+PASS Right click cancels construction and range
+Frost initial base projection hit SelectionCollider on Frost Tower
+PASS Frost selected by actual camera raycast with correct range
+PASS Clicking Archer rooftop selects through upper trigger without changing footprint
+PASS Real Upgrade button spends75, upgrades selected tower and does not select tower behind UI
+PASS Upgrade events immediately refresh statistics, range7.5 and refund122 UI
+PASS Upgrading one Archer leaves the second Archer independent
+PASS Archer L3 purchase accepted
+PASS Archer Tower L3: damage50, range8, rate1.3
+PASS Archer invested300, refund210, selected range8
+PASS MAX LEVEL UI disables Upgrade
+PASS Maximum level rejects purchase without spending
+PASS Upgrade preserves the sole non-trigger placement collider dimensions
+PASS Level3 shows two lightweight gold level gems
+PASS Cannon L2 upgrade
+PASS Cannon Tower L2: damage70, range6.5, rate0.55
+PASS Cannon L3 upgrade
+PASS Cannon Tower L3: damage100, range7, rate0.65
+PASS Cannon invested435 and refund304
+PASS Frost L2 upgrade
+PASS Frost Tower L2: damage15, range6.5, rate1.1
+PASS Frost L3 upgrade
+PASS Frost Tower L3: damage20, range7, rate1.2
+PASS Frost invested360 and refund252
+PASS Archer Tower shared ScriptableObject unchanged at runtime
+PASS Cannon Tower shared ScriptableObject unchanged at runtime
+PASS Frost Tower shared ScriptableObject unchanged at runtime
+PASS Insufficient funds disables UI and rejects upgrade with unchanged L1 stats
+PASS Gold event re-enables affordable upgrade button
+PASS Synchronous gold callbacks cannot reenter upgrade/sell transaction
+PASS L2 Archer sale refunds exactly122 once
+PASS Sale immediately clears selection/range and disables combat/collider
+PASS Selling releases footprint immediately, before deferred Destroy
+PASS Construction immediately succeeds on released footprint
+PASS Starting construction clears selection/range
+PASS UI click during construction never builds/selects behind UI and hides placement ring
+PASS Escape cancels construction
+PASS Escape clears tower selection
+PASS Child collider raycast resolves TowerInstance in parent
+Initial empty-site projection actually hit SelectionCollider; choosing an unobstructed camera ray.
+PASS A visibly empty ground ray is available for deselection
+PASS Clicking empty ground clears selection
+PASS Externally destroyed selected tower clears selection and ring safely
+PASS U shortcut upgrades selected tower
+PASS Delete shortcut sells once for122
+PASS Upgrade leaves the remaining attack cooldown unchanged
+PASS Already-launched L1 arrow retains25 damage; upgrade grants no free attack
+PASS Next Archer attack deals35 only after original one-second cooldown
+PASS L3 Cannon launches effective100 damage and kill still returns enemy/rewards10
+PASS Sold L1 Cannon refunds105; in-flight splash still deals50 within2.5 only
+PASS Projectile returns while independent impact VFX continue after sale
+PASS L3 Frost deals20 and retains40% slow
+PASS Frost slow still expires after two seconds
+PASS Selected ring geometry has exact eight-unit effective radius
+PASS Range visuals contain no raycast/blocking colliders
+PASS Range line adapts to zoom for minimum screen visibility
+PASS Unpaid prefab instances cannot attack, upgrade or generate refunds
+PASS Archer Tower max-level refund exactly210 once
+PASS Cannon Tower max-level refund exactly304 once
+PASS Frost Tower max-level refund exactly252 once
+PASS Real Sell button refunds L1 Archer exactly70 and clears selection (gold9435, expected9435)
+PASS Pause rejects upgrade/sale and cancels construction
+PASS Pause rejects starting construction
+PASS Defeat rejects transactions and clears selection/range
+PASS Defeat rejects construction
+PASS Negative purchases rejected; gold remains nonnegative
+PASS No missing scripts in runtime hierarchy
+PASS Final shared data unchanged: Archer Tower
+PASS Final shared data unchanged: Cannon Tower
+PASS Final shared data unchanged: Frost Tower
+Screenshot: Library/Milestone13-Management.png; test funds/objects existed only in Play Mode.
+RESULT: 0 failures

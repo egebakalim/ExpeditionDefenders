@@ -1,0 +1,37 @@
+Actual macOS standalone non-Development/Mono verification; isolated product/save identity. UI tests invoke real UnityEvent handlers; native input smoke is reported separately.
+PASS Startup: one audio service
+PASS Startup:18 sources
+PASS Startup: one EventSystem
+PASS Startup: no missing scripts
+PASS Fresh fixture has exactly three starter towers
+PASS Production350gold/20HP/20waves start
+PASS Locked ownership rejected through actual placement entry point
+PASS Road placement rejected
+PASS Outside footprint rejected
+PASS Legal construction charges100
+PASS Tower overlap rejected
+PASS Actual upgrade costs75 and sets level2
+PASS Actual sale refunds122 once
+PASS Double sell rejected
+PASS Pause freezes game
+PASS 2x speed
+PASS Actual restart resets scene and economy
+PASS Active abandonment needs confirmation
+PASS Confirmed return to menu
+PASS Actual committed summon 0
+PASS Actual committed summon 1
+PASS Actual committed summon 2
+PASS Three nonduplicate100-crystal unlock transactions
+PASS Legitimate standalone mixed twenty-wave victory/four bosses (8x functional acceleration)
+PASS Legal expedition gold accounting
+PASS Victory settles to isolated standalone JSON
+PASS After victory: one audio service
+PASS After victory:18 sources
+PASS After victory: one EventSystem
+PASS After victory: no missing scripts
+PASS Genuine undefended defeat and zero reward
+PASS Completed flows: one audio service
+PASS Completed flows:18 sources
+PASS Completed flows: one EventSystem
+PASS Completed flows: no missing scripts
+RESULT: 35 passed, 0 failures

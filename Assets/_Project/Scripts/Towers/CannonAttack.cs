@@ -16,6 +16,7 @@ public class CannonAttack :
     [Header("Explosion Settings")]
     [SerializeField, Min(0.1f)]
     private float explosionRadius = 2.5f;
+    public float ExplosionRadius => explosionRadius;
 
     [SerializeField]
     private LayerMask enemyMask;

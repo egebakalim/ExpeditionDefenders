@@ -50,3 +50,11 @@ Thumbs.db
 
 # Generated scene-template defaults for this project
 /ProjectSettings/SceneTemplateSettings.json
+
+# Personal progression data (fixtures belong under ignored Library)
+progression.json
+progression.json.bak
+progression.json.tmp
+progression.editor.json
+progression.editor.json.bak
+progression.editor.json.tmp

@@ -31,12 +31,17 @@ public class TowerPlacement : MonoBehaviour
     private Material currentPreviewMaterial;
 
     public bool IsPlacing => preview != null;
+    public TowerData SelectedTower => selectedTower;
     private int consumedInputFrame = -1;
     public bool InputConsumedThisFrame => consumedInputFrame == Time.frameCount;
+    private bool constructionInProgress;
+
     public event Action PlacementStarted;
+    public event Action PlacementEnded;
     public event Action<Vector3, float, bool> PreviewUpdated;
     public event Action PreviewHidden;
     public event Action<TowerInstance> TowerConstructed;
+    public event Action<bool> PlacementRejected; // true: insufficient gold; false: invalid/locked.
 
     private void Awake()
     {
@@ -114,6 +119,7 @@ public class TowerPlacement : MonoBehaviour
             {
                 PlaceTower(position);
             }
+            else PlacementRejected?.Invoke(false);
         }
     }
 
@@ -171,11 +177,13 @@ public class TowerPlacement : MonoBehaviour
         if (!ProgressionSaveSystem.TryIsTowerUnlocked(data.TowerId,
             out bool unlocked, out string error))
         {
+            PlacementRejected?.Invoke(false);
             Debug.LogWarning("Cannot build " + data.TowerName + ": " + error, this);
             return false;
         }
         if (!unlocked)
         {
+            PlacementRejected?.Invoke(false);
             Debug.LogWarning(data.TowerName + " is locked. Unlock it with crystals first.", this);
             return false;
         }
@@ -292,53 +300,62 @@ public class TowerPlacement : MonoBehaviour
 
     private void PlaceTower(Vector3 position)
     {
-        if (!CanBuild() || !IsPlacementValid(position))
-            return;
-
-        TowerData purchasedData = selectedTower;
-        // Recheck authorization before spending, not just when selecting.
-        if (!HasTowerAccess(purchasedData))
+        // GoldChanged and TowerConstructed are synchronous. A listener must not start a second
+        // construction before the first transaction has installed its collider and ownership.
+        if (constructionInProgress) return;
+        constructionInProgress = true;
+        try
         {
-            CancelPlacement();
-            return;
-        }
-        int cost = purchasedData.Cost;
+            if (!CanBuild()) return;
+            if (!IsPlacementValid(position)) { PlacementRejected?.Invoke(false); return; }
 
-        if (!goldManager.TrySpend(cost))
-        {
+            TowerData purchasedData = selectedTower;
+            // Recheck authorization before spending, not just when selecting.
+            if (!HasTowerAccess(purchasedData))
+            {
+                CancelPlacement();
+                return;
+            }
+            int cost = purchasedData.Cost;
+
+            if (!goldManager.TrySpend(cost))
+            {
+                PlacementRejected?.Invoke(true);
+                Debug.Log(
+                    $"Insufficient gold! " +
+                    $"Required: {cost}, " +
+                    $"Available: {goldManager.CurrentGold}");
+
+                return;
+            }
+
+            GameObject built = Instantiate(
+                purchasedData.TowerPrefab,
+                position,
+                Quaternion.identity,
+                transform);
+
+            var instance = built.GetComponent<TowerInstance>();
+            if (!instance.InitializePurchased(goldManager, gameManager, cost))
+            {
+                built.SetActive(false);
+                Destroy(built);
+                goldManager.AddGold(cost);
+                return;
+            }
+            consumedInputFrame = Time.frameCount;
+            Physics.SyncTransforms();
+
             Debug.Log(
-                $"Insufficient gold! " +
-                $"Required: {cost}, " +
-                $"Available: {goldManager.CurrentGold}");
+                $"{purchasedData.TowerName} built at " +
+                $"{position.ToString("F2")} " +
+                $"for {cost} gold.");
 
-            return;
+            if (IsPlacing && selectedTower == purchasedData)
+                UpdatePreviewMaterial(IsPlacementValid(position) && goldManager.CanAfford(cost));
+            TowerConstructed?.Invoke(instance);
         }
-
-        GameObject built = Instantiate(
-            purchasedData.TowerPrefab,
-            position,
-            Quaternion.identity,
-            transform);
-
-        var instance = built.GetComponent<TowerInstance>();
-        if (!instance.InitializePurchased(goldManager, gameManager, cost))
-        {
-            built.SetActive(false);
-            Destroy(built);
-            goldManager.AddGold(cost);
-            return;
-        }
-        consumedInputFrame = Time.frameCount;
-        Physics.SyncTransforms();
-
-        Debug.Log(
-            $"{purchasedData.TowerName} built at " +
-            $"{position.ToString("F2")} " +
-            $"for {cost} gold.");
-
-        if (IsPlacing && selectedTower == purchasedData)
-            UpdatePreviewMaterial(IsPlacementValid(position) && goldManager.CanAfford(cost));
-        TowerConstructed?.Invoke(instance);
+        finally { constructionInProgress = false; }
     }
 
     public void CancelPlacement()
@@ -355,7 +372,7 @@ public class TowerPlacement : MonoBehaviour
         selectedTower = null;
         previewRenderers = null;
         currentPreviewMaterial = null;
-        if (hadPreview) PreviewHidden?.Invoke();
+        if (hadPreview) { PreviewHidden?.Invoke(); PlacementEnded?.Invoke(); }
     }
 
     private void OnDisable()

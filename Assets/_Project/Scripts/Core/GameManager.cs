@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
 
     public event Action<GameState> OnStateChanged;
     public event Action OnTimeControlChanged;
+    // Presentation may veto leaving a result whose settlement has not been saved.
+    public event Func<bool> BeforeRestart;
 
     private void Awake()
     {
@@ -156,6 +158,9 @@ public class GameManager : MonoBehaviour
     {
         if (!isActiveAndEnabled || restartRequested)
             return;
+        if (BeforeRestart != null)
+            foreach (Func<bool> guard in BeforeRestart.GetInvocationList())
+                if (!guard()) return;
 
         // Use this manager's owning scene, including when timeScale is zero.
         Scene scene = gameObject.scene;

@@ -10,6 +10,8 @@ public class FrostAttack : MonoBehaviour, ITowerAttackBehaviour
     [Header("Slow")]
     [SerializeField, Range(0f, 1f)] private float slowStrength = .4f;
     [SerializeField, Min(.01f)] private float slowDuration = 2f;
+    public float SlowStrength => slowStrength;
+    public float SlowDuration => slowDuration;
 
     [Header("Debug")]
     [SerializeField] private bool logImpacts = true;

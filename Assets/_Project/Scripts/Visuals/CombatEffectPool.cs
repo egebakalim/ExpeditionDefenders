@@ -25,7 +25,7 @@ public class CombatEffectPool : MonoBehaviour
             if (prefab == null) continue;
             var pool = GetPool(prefab);
             temporary.Clear();
-            for (int i = 0; i < prewarmPerEffect && TotalCount < maxInstances; i++)
+            for (int i = 0; i < Mathf.Max(prewarmPerEffect, prefab.MinimumPrewarm) && TotalCount < maxInstances; i++)
                 temporary.Add(pool.Get());
             foreach (var effect in temporary) pool.Release(effect);
         }
@@ -57,6 +57,21 @@ public class CombatEffectPool : MonoBehaviour
 
     public bool Play(PooledCombatEffect prefab, Vector3 position, Quaternion rotation)
     {
+        if (!TryRent(prefab, out var effect)) return false;
+        effect.Play(position, rotation);
+        return true;
+    }
+
+    public bool PlaySegment(PooledCombatEffect prefab, Vector3 from, Vector3 to)
+    {
+        if (!TryRent(prefab, out var effect)) return false;
+        effect.PlaySegment(from, to);
+        return true;
+    }
+
+    private bool TryRent(PooledCombatEffect prefab, out PooledCombatEffect effect)
+    {
+        effect = null;
         if (!isActiveAndEnabled || Time.timeScale <= 0f || prefab == null) return false;
         var pool = GetPool(prefab);
         if (pool.CountInactive == 0 && TotalCount >= maxInstances)
@@ -64,9 +79,8 @@ public class CombatEffectPool : MonoBehaviour
             SkippedCount++;
             return false;
         }
-        var effect = pool.Get();
+        effect = pool.Get();
         active.Add(effect);
-        effect.Play(position, rotation);
         return true;
     }
 

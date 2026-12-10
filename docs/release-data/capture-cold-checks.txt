@@ -1,0 +1,8 @@
+Actual macOS standalone non-Development/Mono verification; isolated product/save identity. UI tests invoke real UnityEvent handlers; native input smoke is reported separately.
+PASS Progression survives actual process restart
+PASS Audio preferences survive actual process restart
+PASS Cold player: one audio service
+PASS Cold player:18 sources
+PASS Cold player: one EventSystem
+PASS Cold player: no missing scripts
+RESULT: 6 passed, 0 failures

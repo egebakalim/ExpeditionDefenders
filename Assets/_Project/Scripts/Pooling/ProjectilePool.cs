@@ -6,6 +6,7 @@ using UnityEngine.Pool;
 
 public class ProjectilePool : MonoBehaviour
 {
+    private static readonly Unity.Profiling.ProfilerMarker PerformanceMarker = new Unity.Profiling.ProfilerMarker("ED.ProjectileLaunch");
     [Header("Prewarming")]
     [SerializeField] private TowerProjectile arrowPrefab;
 
@@ -103,6 +104,7 @@ public class ProjectilePool : MonoBehaviour
         float speed,
         Action<EnemyHealth, Vector3, float> onImpact)
     {
+        using var performanceSample = PerformanceMarker.Auto();
         if (!isActiveAndEnabled ||
             Time.timeScale <= 0f ||
             prefab == null ||

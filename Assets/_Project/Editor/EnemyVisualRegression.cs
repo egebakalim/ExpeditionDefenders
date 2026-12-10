@@ -101,7 +101,8 @@ public static class EnemyVisualRegression
             for(int n=0;n<500;n++){var a=roster.SelectEnemy(number,random);deterministic&=a==roster.SelectEnemy(number,second);eligible&=a.FirstWave<=number;}
             Check(deterministic&&eligible,"Seed12345 weighted roster remains deterministic and eligible at wave"+number);
         }
-        Check(effects.TotalCount==40,"Existing six plus four death effect prefabs prewarm40 instances within unchanged cap64");
+        int expectedPrewarm = Mathf.Min(Field<PooledCombatEffect[]>(effects,"prewarmEffects").Where(p=>p!=null).Sum(p=>Mathf.Max(Field<int>(effects,"prewarmPerEffect"),p.MinimumPrewarm)),Field<int>(effects,"maxInstances"));
+        Check(effects.TotalCount==expectedPrewarm,"All configured effect families honor per-prefab minimum prewarm within unchanged cap64");
         var lineup=new List<EnemyMovement>();
         for(int i=0;i<4;i++)
         {

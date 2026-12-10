@@ -1,0 +1,86 @@
+M29-30 actual Unity focused safety/input/lifecycle regression
+PASS Synchronous gold callback cannot reenter construction to buy overlapping towers or spend twice (actual count=1)
+INFO allocation counter calibration bytes=0
+NOT_MEASURED thread allocation API did not observe a known4096-byte allocation; zero launch result is inconclusive
+PASS Actual construction shortcut 1
+PASS Actual Escape cancels tower 1
+PASS Actual construction shortcut 2
+PASS Actual Escape cancels tower 2
+PASS Actual construction shortcut 3
+PASS Actual Escape cancels tower 3
+PASS Actual construction shortcut 4
+PASS Actual Escape cancels tower 4
+PASS Actual construction shortcut 5
+PASS Actual Escape cancels tower 5
+PASS Actual construction shortcut 6
+PASS Actual Escape cancels tower 6
+PASS Actual W input moves orthographic camera (distance=7.578636)
+PASS Actual Q input rotates camera
+PASS Actual mouse wheel changes smoothed orthographic zoom
+PASS Menu cycle 0: one service and18 audio sources
+PASS Menu cycle 0: one EventSystem
+PASS Menu cycle 0: no missing scripts
+PASS Repeated collection/summoning navigation 0
+PASS Game cycle 0: one service and18 audio sources
+PASS Game cycle 0: one EventSystem
+PASS Game cycle 0: no missing scripts
+PASS New expedition production start 0
+PASS Repeated pause/resume returns correct state 0
+PASS Actual restart destroys old manager and generates fresh map 0
+PASS Restart cycle 0: one service and18 audio sources
+PASS Restart cycle 0: one EventSystem
+PASS Restart cycle 0: no missing scripts
+PASS Menu cycle 1: one service and18 audio sources
+PASS Menu cycle 1: one EventSystem
+PASS Menu cycle 1: no missing scripts
+PASS Repeated collection/summoning navigation 1
+PASS Game cycle 1: one service and18 audio sources
+PASS Game cycle 1: one EventSystem
+PASS Game cycle 1: no missing scripts
+PASS New expedition production start 1
+PASS Repeated pause/resume returns correct state 1
+PASS Actual restart destroys old manager and generates fresh map 1
+PASS Restart cycle 1: one service and18 audio sources
+PASS Restart cycle 1: one EventSystem
+PASS Restart cycle 1: no missing scripts
+PASS Menu cycle 2: one service and18 audio sources
+PASS Menu cycle 2: one EventSystem
+PASS Menu cycle 2: no missing scripts
+PASS Repeated collection/summoning navigation 2
+PASS Game cycle 2: one service and18 audio sources
+PASS Game cycle 2: one EventSystem
+PASS Game cycle 2: no missing scripts
+PASS New expedition production start 2
+PASS Repeated pause/resume returns correct state 2
+PASS Actual restart destroys old manager and generates fresh map 2
+PASS Restart cycle 2: one service and18 audio sources
+PASS Restart cycle 2: one EventSystem
+PASS Restart cycle 2: no missing scripts
+PASS Menu cycle 3: one service and18 audio sources
+PASS Menu cycle 3: one EventSystem
+PASS Menu cycle 3: no missing scripts
+PASS Repeated collection/summoning navigation 3
+PASS Game cycle 3: one service and18 audio sources
+PASS Game cycle 3: one EventSystem
+PASS Game cycle 3: no missing scripts
+PASS New expedition production start 3
+PASS Repeated pause/resume returns correct state 3
+PASS Actual restart destroys old manager and generates fresh map 3
+PASS Restart cycle 3: one service and18 audio sources
+PASS Restart cycle 3: one EventSystem
+PASS Restart cycle 3: no missing scripts
+PASS Menu cycle 4: one service and18 audio sources
+PASS Menu cycle 4: one EventSystem
+PASS Menu cycle 4: no missing scripts
+PASS Repeated collection/summoning navigation 4
+PASS Game cycle 4: one service and18 audio sources
+PASS Game cycle 4: one EventSystem
+PASS Game cycle 4: no missing scripts
+PASS New expedition production start 4
+PASS Repeated pause/resume returns correct state 4
+PASS Actual restart destroys old manager and generates fresh map 4
+PASS Restart cycle 4: one service and18 audio sources
+PASS Restart cycle 4: one EventSystem
+PASS Restart cycle 4: no missing scripts
+PASS Repeated map unloads release every owned generated mesh
+RESULT: 82 passed, 0 failures

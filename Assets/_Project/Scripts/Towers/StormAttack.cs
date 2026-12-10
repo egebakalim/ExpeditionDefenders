@@ -4,6 +4,8 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class StormAttack : MonoBehaviour, ITowerAttackBehaviour
 {
+    private static readonly Unity.Profiling.ProfilerMarker PerformanceMarker = new Unity.Profiling.ProfilerMarker("ED.Storm");
+
     [Header("Chain Lightning")]
     [SerializeField] private LayerMask enemyMask;
     [SerializeField, Range(1, 8)] private int maxTargets = 4;
@@ -32,6 +34,7 @@ public class StormAttack : MonoBehaviour, ITowerAttackBehaviour
 
     public bool TryAttack(EnemyHealth target, Vector3 origin, float damage)
     {
+        using var performanceSample = PerformanceMarker.Auto();
         if (!isActiveAndEnabled || attacking || Time.timeScale <= 0f ||
             !IsValidTarget(target) || enemyMask.value == 0 ||
             !IsPositiveFinite(damage) || !IsPositiveFinite(chainRadius) ||

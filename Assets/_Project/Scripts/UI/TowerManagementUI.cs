@@ -19,6 +19,8 @@ public class TowerManagementUI : MonoBehaviour
     [SerializeField] private Button sellButton;
     private TowerInstance observedTower;
     private bool wasTimeRunning;
+    private TowerAttack observedAttack;
+    private float observedSpeedMultiplier = 1f, nextSupportRefresh;
 
     private void OnEnable()
     {
@@ -43,20 +45,26 @@ public class TowerManagementUI : MonoBehaviour
     }
     private void Update()
     {
-        // The existing game has no pause-state event. Observe this one flag, then refresh only on a transition.
         bool running = Time.timeScale > 0;
-        if (running == wasTimeRunning) return;
-        wasTimeRunning = running;
-        Refresh();
+        if (running != wasTimeRunning) { wasTimeRunning = running; Refresh(); }
+        // Aura membership can change without modifying this tower's level. Query the existing registry
+        // only for the selected tower, and rebuild its label only when its actual bonus changes.
+        if (observedAttack != null && Time.unscaledTime >= nextSupportRefresh)
+        {
+            nextSupportRefresh = Time.unscaledTime + .2f;
+            if (!Mathf.Approximately(observedSpeedMultiplier, observedAttack.AttackSpeedMultiplier)) Refresh();
+        }
     }
     private void Detach()
     {
         if (!ReferenceEquals(observedTower, null)) observedTower.StatisticsChanged -= HandleStats;
         observedTower = null;
+        observedAttack = null;
     }
     private void HandleSelection(TowerInstance tower)
     {
         Detach(); observedTower = tower;
+        observedAttack = tower != null ? tower.GetComponent<TowerAttack>() : null;
         if (tower != null) tower.StatisticsChanged += HandleStats;
         Refresh();
     }
@@ -82,6 +90,9 @@ public class TowerManagementUI : MonoBehaviour
         var tower = observedTower;
         titleLabel.text = tower.Data.TowerName.ToUpperInvariant() + "  ·  LV " + tower.Level;
         statsLabel.text = $"Damage       {tower.Damage:0.##}\nRange          {tower.AttackRange:0.##}\nAttacks/sec  {tower.AttacksPerSecond:0.##}";
+        observedSpeedMultiplier = observedAttack != null ? observedAttack.AttackSpeedMultiplier : 1f;
+        if (observedSpeedMultiplier > 1f)
+            statsLabel.text = $"Damage       {tower.Damage:0.##}\nRange          {tower.AttackRange:0.##}\nRate {tower.AttacksPerSecond * observedSpeedMultiplier:0.##}/s  (+{(observedSpeedMultiplier - 1) * 100:0}% support)";
         var next = tower.NextUpgrade;
         nextLabel.text = next != null ? $"NEXT · LEVEL {tower.Level + 1}\nDamage   {tower.Damage:0.##} → {next.Damage:0.##}\nRange      {tower.AttackRange:0.##} → {next.AttackRange:0.##}\nRate         {tower.AttacksPerSecond:0.##} → {next.AttacksPerSecond:0.##} /sec" : "MAX LEVEL\nThis tower is fully upgraded.";
         var aura = tower.GetComponent<WarBannerAura>();

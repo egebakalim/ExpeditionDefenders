@@ -1,0 +1,16 @@
+{
+    "threadAllocationCounterSupported": false,
+    "collectionCounterObservedKnownCollect": true,
+    "knownAllocationBytes": 4096,
+    "observedBytes": 0,
+    "before": [
+        2153,
+        2153,
+        2153
+    ],
+    "after": [
+        2154,
+        2154,
+        2154
+    ]
+}

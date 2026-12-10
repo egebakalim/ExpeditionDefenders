@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 // Presentation observes the authoritative manager. It never writes Time.timeScale or game state.
 public sealed class ExpeditionMenuUI : MonoBehaviour
@@ -25,20 +26,28 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
     [SerializeField] private TMP_Text[] resultValues;
     [Header("Results")]
     [SerializeField] private Button resultRestartButton, resultQuitButton;
+    [SerializeField] private Button resultMainMenuButton, retrySaveButton;
+    [SerializeField] private ExpeditionRewardManager rewardManager;
+    [SerializeField] private TMP_Text rewardBreakdown, earnedCrystals, crystalWallet, settlementStatus;
     [Header("Pause")]
     [SerializeField] private Button resumeButton, pauseRestartButton, pauseQuitButton, pauseNormalButton, pauseDoubleButton;
     [SerializeField] private TMP_Text pauseSpeed;
+    [SerializeField] private Button pauseMainMenuButton, settingsButton;
+    [SerializeField] private AudioSettingsUI settings;
     [Header("Confirmation")]
     [SerializeField] private Button confirmButton, cancelButton;
     [SerializeField] private TMP_Text confirmationHeading, confirmationBody, confirmLabel;
 
-    private enum Page { Hidden, Pause, Results, Confirmation }
-    private enum PendingAction { None, Restart, Quit }
+    private enum Page { Hidden, Pause, Results, Confirmation, Settings }
+    private enum PendingAction { None, Restart, Quit, MainMenu }
+    public event System.Action<string> PageChanged;
     private Page page;
     private PendingAction pending;
     private GameState shownResult = GameState.Playing;
     private bool cameraHeld, cameraWasEnabled;
     private float transition;
+    private bool settingsOpen, confirmUnsaved, allowDiscard, leaving;
+    private bool UnsavedResult => gameManager.IsFinished && (rewardManager == null || !rewardManager.HasSavedResult);
     private static readonly Color Green = new Color(.055f, .13f, .11f);
     private static readonly Color Gold = new Color(.89f, .75f, .43f);
     public bool IsModalVisible => modalRoot != null && modalRoot.activeSelf;
@@ -53,6 +62,7 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
     private void OnEnable()
     {
         page = Page.Hidden; pending = PendingAction.None; shownResult = GameState.Playing;
+        settingsOpen = confirmUnsaved = allowDiscard = leaving = false;
         modalRoot.SetActive(false); modalFade.alpha = 0;
         gameManager.OnStateChanged += StateChanged; gameManager.OnTimeControlChanged += Refresh;
         castleHealth.OnHealthChanged += CastleChanged;
@@ -63,6 +73,10 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
         pauseRestartButton.onClick.AddListener(RequestRestart); pauseQuitButton.onClick.AddListener(RequestQuit);
         resultRestartButton.onClick.AddListener(RestartFinished); resultQuitButton.onClick.AddListener(QuitFinished);
         confirmButton.onClick.AddListener(Confirm); cancelButton.onClick.AddListener(Cancel);
+        resultMainMenuButton.onClick.AddListener(ReturnToMenu); pauseMainMenuButton.onClick.AddListener(ReturnToMenu);
+        retrySaveButton.onClick.AddListener(RetrySave); settingsButton.onClick.AddListener(OpenSettings); settings.Closed += CloseSettings;
+        rewardManager.SettlementChanged += SettlementChanged; ProgressionSaveSystem.Changed += SettlementChanged;
+        gameManager.BeforeRestart += GuardRestart;
         Refresh();
     }
     private void Start() { Refresh(); }
@@ -80,10 +94,15 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
         pauseRestartButton.onClick.RemoveListener(RequestRestart); pauseQuitButton.onClick.RemoveListener(RequestQuit);
         resultRestartButton.onClick.RemoveListener(RestartFinished); resultQuitButton.onClick.RemoveListener(QuitFinished);
         confirmButton.onClick.RemoveListener(Confirm); cancelButton.onClick.RemoveListener(Cancel);
+        resultMainMenuButton.onClick.RemoveListener(ReturnToMenu); pauseMainMenuButton.onClick.RemoveListener(ReturnToMenu);
+        retrySaveButton.onClick.RemoveListener(RetrySave); settingsButton.onClick.RemoveListener(OpenSettings); settings.Closed -= CloseSettings;
+        if (rewardManager != null) rewardManager.SettlementChanged -= SettlementChanged;
+        ProgressionSaveSystem.Changed -= SettlementChanged;
+        if (gameManager != null) gameManager.BeforeRestart -= GuardRestart;
         RestoreCamera();
         if (modalRoot != null) modalRoot.SetActive(false);
     }
-    private void StateChanged(GameState state) { Refresh(); }
+    private void StateChanged(GameState state) { pending = PendingAction.None; settingsOpen = confirmUnsaved = false; Refresh(); }
     private void CastleChanged(CastleHealth health) { castleLabel.SetText("CASTLE {0} / {1}", health.CurrentHealth, health.MaxHealth); }
     private void Refresh()
     {
@@ -95,20 +114,23 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
         SpeedStyle(pauseNormalButton, gameManager.SelectedSpeed == 1); SpeedStyle(pauseDoubleButton, gameManager.SelectedSpeed == 2);
         pauseSpeed.SetText("CURRENT SPEED  {0}x", gameManager.SelectedSpeed);
         CastleChanged(castleHealth);
-        if (finished) pending = PendingAction.None;
-        else if (!gameManager.IsPaused) pending = PendingAction.None;
-        Page next = finished ? Page.Results : gameManager.IsPaused ? (pending == PendingAction.None ? Page.Pause : Page.Confirmation) : Page.Hidden;
+        if (!finished && !gameManager.IsPaused) { pending = PendingAction.None; settingsOpen = false; }
+        if (AudioManager.Instance != null) AudioManager.Instance.SetGameplayPaused(finished || gameManager.IsPaused);
+        Page next = finished ? (pending != PendingAction.None && confirmUnsaved ? Page.Confirmation : Page.Results) : gameManager.IsPaused ? (settingsOpen ? Page.Settings : pending == PendingAction.None ? Page.Pause : Page.Confirmation) : Page.Hidden;
         if (next == Page.Results && shownResult != gameManager.CurrentState) PopulateResults();
+        RefreshSettlement();
         if (next == page) return;
         bool opening = page == Page.Hidden && next != Page.Hidden;
         page = next; transition = 0;
+        PageChanged?.Invoke(page.ToString());
         if (next != Page.Hidden)
         {
             modalRoot.SetActive(true); modalRoot.transform.SetAsLastSibling();
             resultsCard.SetActive(next == Page.Results); pauseCard.SetActive(next == Page.Pause); confirmationCard.SetActive(next == Page.Confirmation);
+            settings.gameObject.SetActive(next == Page.Settings);
             if (opening) { placement.CancelPlacement(); selection.ClearSelection(); HoldCamera(); }
             modalFade.blocksRaycasts = true; modalFade.interactable = true;
-            if (EventSystem.current != null)
+            if (EventSystem.current != null && next != Page.Settings)
             {
                 EventSystem.current.SetSelectedGameObject(null);
                 EventSystem.current.SetSelectedGameObject((next == Page.Results ? resultRestartButton : next == Page.Pause ? resumeButton : cancelButton).gameObject);
@@ -153,23 +175,65 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
     private void RequestQuit() { Request(PendingAction.Quit); }
     private void Request(PendingAction action)
     {
-        if (gameManager.IsFinished || !gameManager.IsPaused) return;
+        if (leaving || (!gameManager.IsFinished && !gameManager.IsPaused)) return;
+        if (gameManager.IsFinished && !UnsavedResult) { Execute(action); return; }
+        confirmUnsaved = gameManager.IsFinished;
         pending = action;
-        confirmationHeading.text = action == PendingAction.Restart ? "RESTART EXPEDITION?" : "LEAVE EXPEDITION?";
-        confirmationBody.text = "Your current expedition will be lost.";
-        confirmLabel.text = action == PendingAction.Restart ? "RESTART EXPEDITION" : "QUIT GAME";
+        confirmationHeading.text = confirmUnsaved ? "UNSAVED EXPEDITION RESULT" : action == PendingAction.Restart ? "RESTART EXPEDITION?" : "LEAVE EXPEDITION?";
+        confirmationBody.text = confirmUnsaved ? "Your crystals and expedition statistics have not been saved. Keep this result and retry saving, or leave without saving." : "Your active expedition will be lost. No rewards or completed defeat will be recorded.";
+        confirmLabel.text = confirmUnsaved ? "LEAVE WITHOUT SAVING" : action == PendingAction.Restart ? "RESTART EXPEDITION" : action == PendingAction.MainMenu ? "RETURN TO MAIN MENU" : "QUIT GAME";
         Refresh();
     }
-    private void Cancel() { pending = PendingAction.None; Refresh(); }
+    private void Cancel() { pending = PendingAction.None; confirmUnsaved = false; Refresh(); }
     private void Confirm()
     {
-        if (gameManager.IsFinished || !gameManager.IsPaused) { pending = PendingAction.None; Refresh(); return; }
+        if ((!gameManager.IsFinished && !gameManager.IsPaused) || pending == PendingAction.None) { Cancel(); return; }
         var action = pending; pending = PendingAction.None;
-        if (action == PendingAction.Restart) gameManager.RestartExpedition();
-        else if (action == PendingAction.Quit) Quit();
+        allowDiscard = confirmUnsaved; confirmUnsaved = false;
+        try { Execute(action); } finally { allowDiscard = false; }
     }
-    private void RestartFinished() { if (gameManager.IsFinished) gameManager.RestartExpedition(); }
-    private void QuitFinished() { if (gameManager.IsFinished) Quit(); }
+    private void RestartFinished() { if (gameManager.IsFinished) Request(PendingAction.Restart); }
+    private void QuitFinished() { if (gameManager.IsFinished) Request(PendingAction.Quit); }
+    private void ReturnToMenu() { Request(PendingAction.MainMenu); }
+    private bool GuardRestart()
+    {
+        if (allowDiscard || !UnsavedResult) return true;
+        Request(PendingAction.Restart); return false;
+    }
+    private void Execute(PendingAction action)
+    {
+        if (leaving) return;
+        leaving = true;
+        try
+        {
+            if (action == PendingAction.Restart) gameManager.RestartExpedition();
+            else if (action == PendingAction.MainMenu) SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+            else if (action == PendingAction.Quit) Quit();
+        }
+        catch (System.Exception ex) { leaving = false; Refresh(); settlementStatus.text = "Could not leave expedition. " + ex.Message; }
+    }
+    private void OpenSettings() { if (!gameManager.IsFinished && gameManager.IsPaused) { settingsOpen = true; Refresh(); } }
+    private void CloseSettings() { settingsOpen = false; Refresh(); }
+    private void RetrySave() { if (rewardManager != null) rewardManager.TrySaveResult(); }
+    private void SettlementChanged()
+    {
+        if (confirmUnsaved && rewardManager.HasSavedResult) { pending = PendingAction.None; confirmUnsaved = false; Refresh(); }
+        else RefreshSettlement();
+    }
+    private void RefreshSettlement()
+    {
+        if (rewardManager == null) return;
+        var amount = rewardManager.Breakdown;
+        rewardBreakdown.text = $"VICTORY REWARD   {amount.Base}\nCASTLE BONUS       {amount.Castle}\nENEMY KILL BONUS   {amount.Kills}";
+        earnedCrystals.text = rewardManager.HasCalculatedReward ? $"{rewardManager.EarnedCrystals} CRYSTALS" : "CALCULATING...";
+        crystalWallet.text = ProgressionSaveSystem.TryGetSnapshot(out var save, out _) ? "WALLET  " + save.crystals + " CRYSTALS" : "WALLET UNAVAILABLE";
+        settlementStatus.text = rewardManager.HasSavedResult ? "SAVED  /  Expedition result and wallet are up to date." : rewardManager.IsSaving || !rewardManager.HasCalculatedReward ? "Saving expedition result..." : "SAVE FAILED  /  Nothing credited. Retry before leaving.";
+        settlementStatus.color = rewardManager.HasSavedResult ? new Color(.67f, .83f, .61f) : new Color(.92f, .68f, .57f);
+        retrySaveButton.gameObject.SetActive(!rewardManager.HasSavedResult);
+        retrySaveButton.interactable = rewardManager.HasCalculatedReward && !rewardManager.IsSaving;
+        var first = resultRestartButton.navigation; first.selectOnUp = retrySaveButton.gameObject.activeSelf ? retrySaveButton : resultQuitButton; resultRestartButton.navigation = first;
+        var last = resultQuitButton.navigation; last.selectOnDown = retrySaveButton.gameObject.activeSelf ? retrySaveButton : resultRestartButton; resultQuitButton.navigation = last;
+    }
     private static void Quit()
     {
 #if UNITY_EDITOR
@@ -194,7 +258,7 @@ public sealed class ExpeditionMenuUI : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         transition = Mathf.Min(1, transition + dt / .2f);
         modalFade.alpha = Mathf.MoveTowards(modalFade.alpha, page == Page.Hidden ? 0 : 1, dt / .18f);
-        var card = resultsCard.activeSelf ? resultsCard.transform : pauseCard.activeSelf ? pauseCard.transform : confirmationCard.transform;
+        var card = resultsCard.activeSelf ? resultsCard.transform : pauseCard.activeSelf ? pauseCard.transform : confirmationCard.activeSelf ? confirmationCard.transform : settings.transform;
         float ease = 1 - Mathf.Pow(1 - transition, 3); card.localScale = Vector3.one * Mathf.Lerp(.975f, 1, ease);
         if (resultsCard.activeSelf) emblem.rectTransform.localScale = Vector3.one * Mathf.Lerp(.78f, 1, ease);
         if (page == Page.Hidden && modalFade.alpha <= 0)

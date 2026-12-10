@@ -1,0 +1,6 @@
+System.ArgumentException: Scene file not found: ''.
+  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.OpenScene_Injected(UnityEngine.Bindings.ManagedSpanWrapper&,UnityEditor.SceneManagement.OpenSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.OpenScene (System.String scenePath, UnityEditor.SceneManagement.OpenSceneMode mode) [0x0002a] in <cf99e9fc8e2d448e83c35dcc2b98c553>:0 
+  at UnityEditor.SceneManagement.EditorSceneManager.OpenScene (System.String scenePath) [0x00001] in <unity-build>/unity/Editor/Mono/EditorSceneManager.cs:62 
+  at ReleaseProductionAudit.Run () [0x0093d] in <project>/Assets/_Project/Editor/ReleaseVerification/ReleaseProductionAudit.cs:62 
+  at ReleaseVerificationCommands.Poll () [0x00328] in <project>/Assets/_Project/Editor/ReleaseVerification/ReleaseVerificationCommands.cs:45 

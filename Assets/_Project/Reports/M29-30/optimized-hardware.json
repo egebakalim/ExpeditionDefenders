@@ -1,0 +1,20 @@
+{
+    "device": "Mac16,8",
+    "cpu": "Apple M4 Pro",
+    "gpu": "Apple M4 Pro",
+    "graphicsAPI": "Metal",
+    "os": "Mac OS X 27.2.1",
+    "unity": "6000.3.29f1",
+    "quality": "PC",
+    "pipeline": "PC_RPAsset",
+    "cores": 12,
+    "ramMB": 24576,
+    "vramMB": 18186,
+    "width": 1920,
+    "height": 1080,
+    "vSync": 0,
+    "frameLimit": -1,
+    "originalVsync": 0,
+    "originalLimit": -1,
+    "deepProfile": false
+}

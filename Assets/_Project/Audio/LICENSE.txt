@@ -1,0 +1,11 @@
+ExpeditionDefenders Original Audio License
+
+The audio in Music/, SFX/ and UI/ and its synthesis source were created for
+ExpeditionDefenders using original procedural composition and synthesis with Codex.
+No third-party recordings, samples, melodies or sound libraries were imported.
+
+Permission is granted to anyone obtaining these assets to use, copy, modify,
+distribute, sublicense and sell the assets, including in games and public source
+repositories, without requiring attribution. The assets are provided as-is,
+without warranty of any kind. This license applies only to this original audio
+and its synthesis source; it does not relicense unrelated project assets.

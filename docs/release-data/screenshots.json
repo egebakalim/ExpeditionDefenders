@@ -1,0 +1,106 @@
+[
+  {
+    "file": "active-combat.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 423373,
+    "originalBytes": 536047,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "arcane-beam.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 419177,
+    "originalBytes": 530348,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "boss-battle.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 416051,
+    "originalBytes": 527085,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "collection.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 206799,
+    "originalBytes": 226196,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "defeat.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 199090,
+    "originalBytes": 251050,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "emerald-forest.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 423502,
+    "originalBytes": 536063,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "frozen-highlands.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 421718,
+    "originalBytes": 547739,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "lifetime-statistics.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 110126,
+    "originalBytes": 135072,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "main-menu.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 160524,
+    "originalBytes": 198188,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "scorched-canyon.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 426859,
+    "originalBytes": 550647,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "storm-chain.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 416838,
+    "originalBytes": 529271,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "summon-reveal.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 123823,
+    "originalBytes": 147327,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  },
+  {
+    "file": "victory.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 206502,
+    "originalBytes": 249871,
+    "unchangedPNGHeadersAndFilteredPixelData": true
+  }
+]

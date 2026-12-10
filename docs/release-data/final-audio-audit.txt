@@ -1,0 +1,35 @@
+Unity 6000.3.29f1 saved audio/production audit
+PASS Unity compilation completed
+PASS Isolated test save routing cleared
+PASS Audio.Master: original preference existence/value restored
+PASS Audio.Music: original preference existence/value restored
+PASS Audio.SFX: original preference existence/value restored
+PASS Audio.UI: original preference existence/value restored
+PASS MainMenu0/GameScene1 build indices preserved
+PASS MainMenu: one scene audio controller
+PASS MainMenu: catalog reference assigned
+PASS MainMenu: authored buttons have audio observers
+PASS MainMenu: no missing scripts in saved hierarchy
+PASS GameScene: one scene audio controller
+PASS GameScene: catalog reference assigned
+PASS GameScene: authored buttons have audio observers
+PASS GameScene: no missing scripts in saved hierarchy
+PASS Production350 gold/20 castle HP
+PASS Production20-second build phase
+PASS Production wave/enemy/boss references
+PASS Production random generation/no forced theme
+PASS Spawn statistics logging disabled
+PASS EnemySpawnTester preserved
+PASS Archer: tower observer with no local audio source
+PASS Archer: preview remains artwork only
+PASS Cannon: tower observer with no local audio source
+PASS Cannon: preview remains artwork only
+PASS Frost: tower observer with no local audio source
+PASS Frost: preview remains artwork only
+PASS Arcane: tower observer with no local audio source
+PASS Arcane: preview remains artwork only
+PASS WarBanner: tower observer with no local audio source
+PASS WarBanner: preview remains artwork only
+PASS Storm: tower observer with no local audio source
+PASS Storm: preview remains artwork only
+RESULT: 33 passed, 0 failures

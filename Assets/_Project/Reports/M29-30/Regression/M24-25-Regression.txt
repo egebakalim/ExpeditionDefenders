@@ -1,0 +1,248 @@
+Milestones24-25 actual Unity Play Mode focused integration
+Isolated fixtures: <project>/Library/M24-25-Isolated-6ad035ac23664a6688885b135b75dfc6
+PHASE 0
+PASS All test progression IO uses isolated Editor files, never development or standalone saves
+PASS Phase0 startup: one initialized persistent AudioManager
+PASS Phase0 startup: original16-source SFX pool plus music/UI and one listener
+PASS Phase0 startup: one Input System EventSystem
+PASS Phase0 startup: pointer/click/navigation actions are assigned and enabled
+PASS Phase0 startup: no missing scripts
+PASS MainMenu is first build scene and GameScene follows
+PASS Fresh valid save owns exactly three starters with no crystals or invented statistics
+PASS MainMenu1920: no active TMP text overflow
+PASS MainMenu1920: crisp existing SDF fonts with explicit sizes
+PASS MainMenu1920: root Canvas scaling and pixel alignment are configured
+PASS MainMenu1920: actual camera render width agrees with requested desktop resolution
+PASS MainMenu1920: every active button remains inside the viewport
+PASS Collection navigation opens the scene-authored screen
+PASS All six collection cards are present
+PASS War Banner: title/cost/base stats read from actual data
+PASS War Banner: real ownership and upgrade prices shown
+PASS War Banner: mechanic is inspectable while locked or owned
+PASS Cannon Tower: title/cost/base stats read from actual data
+PASS Cannon Tower: real ownership and upgrade prices shown
+PASS Cannon Tower: mechanic is inspectable while locked or owned
+PASS Frost Tower: title/cost/base stats read from actual data
+PASS Frost Tower: real ownership and upgrade prices shown
+PASS Frost Tower: mechanic is inspectable while locked or owned
+PASS Arcane Tower: title/cost/base stats read from actual data
+PASS Arcane Tower: real ownership and upgrade prices shown
+PASS Arcane Tower: mechanic is inspectable while locked or owned
+PASS Archer Tower: title/cost/base stats read from actual data
+PASS Archer Tower: real ownership and upgrade prices shown
+PASS Archer Tower: mechanic is inspectable while locked or owned
+PASS Storm Tower: title/cost/base stats read from actual data
+PASS Storm Tower: real ownership and upgrade prices shown
+PASS Storm Tower: mechanic is inspectable while locked or owned
+PASS Opening collection grants no unlocks
+PASS Collection2560x1440: no active TMP text overflow
+PASS Collection2560x1440: crisp existing SDF fonts with explicit sizes
+PASS Collection2560x1440: root Canvas scaling and pixel alignment are configured
+PASS Collection2560x1440: actual camera render width agrees with requested desktop resolution
+PASS Collection2560x1440: every active button remains inside the viewport
+PASS Zero-expedition lifetime statistics handle win rate safely
+PASS Insufficient funds disable summoning and all three current equal odds are displayed
+PASS Disabled summon performs no transaction or false reveal
+PASS Summoning2560x1600: no active TMP text overflow
+PASS Summoning2560x1600: crisp existing SDF fonts with explicit sizes
+PASS Summoning2560x1600: root Canvas scaling and pixel alignment are configured
+PASS Summoning2560x1600: actual camera render width agrees with requested desktop resolution
+PASS Summoning2560x1600: every active button remains inside the viewport
+PASS master slider initializes from loaded AudioManager preferences without overwriting saved values
+PASS music slider initializes from loaded AudioManager preferences without overwriting saved values
+PASS sfx slider initializes from loaded AudioManager preferences without overwriting saved values
+PASS ui slider initializes from loaded AudioManager preferences without overwriting saved values
+PASS All four slider callbacks update authoritative volumes
+PASS master volume is persisted
+PASS music volume is persisted
+PASS sfx volume is persisted
+PASS ui volume is persisted
+PASS Settings Done returns to camp
+PASS Start Expedition: one initialized persistent AudioManager
+PASS Start Expedition: original16-source SFX pool plus music/UI and one listener
+PASS Start Expedition: one Input System EventSystem
+PASS Start Expedition: pointer/click/navigation actions are assigned and enabled
+PASS Start Expedition: no missing scripts
+PASS Start Expedition loads GameScene at its new index1 in Playing1x
+PASS Gameplay construction HUD displays all six configured towers in shortcut order
+PASS Arcane Tower: locked keyboard shortcut and HUD construction are rejected
+PASS Arcane Tower: disabled UI cannot bypass placement ownership or spend gold
+PASS Arcane Tower: direct placement API retains authoritative ownership validation
+PASS War Banner: locked keyboard shortcut and HUD construction are rejected
+PASS War Banner: disabled UI cannot bypass placement ownership or spend gold
+PASS War Banner: direct placement API retains authoritative ownership validation
+PASS Storm Tower: locked keyboard shortcut and HUD construction are rejected
+PASS Storm Tower: disabled UI cannot bypass placement ownership or spend gold
+PASS Storm Tower: direct placement API retains authoritative ownership validation
+PASS Active Return to Main Menu requires confirmation
+PASS Cancel abandonment keeps the active expedition
+PASS Confirmed abandonment cleans gameplay, grants no victory reward and records no defeat
+PASS Return from active expedition: one initialized persistent AudioManager
+PASS Return from active expedition: original16-source SFX pool plus music/UI and one listener
+PASS Return from active expedition: one Input System EventSystem
+PASS Return from active expedition: pointer/click/navigation actions are assigned and enabled
+PASS Return from active expedition: no missing scripts
+PHASE 1
+PASS All test progression IO uses isolated Editor files, never development or standalone saves
+PASS Phase1 startup: one initialized persistent AudioManager
+PASS Phase1 startup: original16-source SFX pool plus music/UI and one listener
+PASS Phase1 startup: one Input System EventSystem
+PASS Phase1 startup: pointer/click/navigation actions are assigned and enabled
+PASS Phase1 startup: no missing scripts
+PASS Direct GameScene startup initializes one audio service and isolated funded starter save
+PASS Audio preferences survive a new Play Mode session and direct gameplay startup
+PASS Abandonment confirmation is presented
+PASS Gacha write failure gives a clear error, no debit, no ownership and no false reveal
+PASS Failed gacha leaves the persisted wallet unchanged
+PASS Pull1: exactly100 crystals purchases one previously unowned tower despite rapid repeated input
+PASS Pull1: transaction is committed to disk before reveal completion
+PASS Reveal uses the authoritative returned ID, never a second random result
+PASS Unlock reveal1920: no active TMP text overflow
+PASS Unlock reveal1920: crisp existing SDF fonts with explicit sizes
+PASS Unlock reveal1920: root Canvas scaling and pixel alignment are configured
+PASS Unlock reveal1920: actual camera render width agrees with requested desktop resolution
+PASS Unlock reveal1920: every active button remains inside the viewport
+PASS Remaining eligible probabilities refresh equally after the saved unlock
+PASS Pull2: exactly100 crystals purchases one previously unowned tower despite rapid repeated input
+PASS Pull2: transaction is committed to disk before reveal completion
+PASS Reveal uses the authoritative returned ID, never a second random result
+PASS Remaining eligible probabilities refresh equally after the saved unlock
+PASS Pull3: exactly100 crystals purchases one previously unowned tower despite rapid repeated input
+PASS Pull3: transaction is committed to disk before reveal completion
+PASS Reveal uses the authoritative returned ID, never a second random result
+PASS Three successful pulls complete collection; further pulls are disabled and cannot deduct crystals
+PASS All-owned gameplay: one initialized persistent AudioManager
+PASS All-owned gameplay: original16-source SFX pool plus music/UI and one listener
+PASS All-owned gameplay: one Input System EventSystem
+PASS All-owned gameplay: pointer/click/navigation actions are assigned and enabled
+PASS All-owned gameplay: no missing scripts
+PASS Owned shortcut1 selects the correct tower and updates HUD feedback
+PASS Owned shortcut2 selects the correct tower and updates HUD feedback
+PASS Owned shortcut3 selects the correct tower and updates HUD feedback
+PASS Owned shortcut4 selects the correct tower and updates HUD feedback
+PASS Owned shortcut5 selects the correct tower and updates HUD feedback
+PASS Owned shortcut6 selects the correct tower and updates HUD feedback
+PASS Existing B Archer shortcut remains available
+PASS Available HUD click enters the actual placement system without placing or selecting through UI
+PASS Actual world mouse construction purchases War Banner for160
+PASS Actual free-form mouse construction purchases Archer for100
+PASS War Banner selection displays support radius/bonus instead of zero-damage combat stats
+PASS Selected offensive tower displays the actual strongest banner attack-speed bonus
+PASS Actual Upgrade button spends75, updates level and preserves effective range indicator
+PASS Actual Sell button refunds exactly122 and clears selection
+PASS Gold events update unaffordable Storm state without changing ownership
+PASS Construction2560x1440: no active TMP text overflow
+PASS Construction2560x1440: crisp existing SDF fonts with explicit sizes
+PASS Construction2560x1440: root Canvas scaling and pixel alignment are configured
+PASS Construction2560x1440: actual camera render width agrees with requested desktop resolution
+PASS Construction2560x1440: every active button remains inside the viewport
+PASS Pause retains selected2x, freezes camera and blocks tower mutations
+PASS Full-screen modal shields gameplay raycasts
+PASS Settings remains responsive at zero time scale and initializes persisted volume
+PASS Resume from settings/pause restores selected2x and camera
+PASS Active Restart requires confirmation
+PASS Cancel Restart preserves current objects
+PASS Confirmed restart reloads GameScene1, resets gold/castle/build countdown and1x rather than loading MainMenu0
+PASS Restart clears scene-owned towers/map meshes while preserving progression and the persistent audio service
+PASS Active restart: one initialized persistent AudioManager
+PASS Active restart: original16-source SFX pool plus music/UI and one listener
+PASS Active restart: one Input System EventSystem
+PASS Active restart: pointer/click/navigation actions are assigned and enabled
+PASS Active restart: no missing scripts
+PASS Victory fixture starts actual short wave
+PASS Three actual escapes leave17HP without ending expedition
+PASS Expected settlement write failure was reported without a runtime exception
+PASS Real Victory includes final gold and authoritative100+34+1 crystal breakdown from12 kills/17HP
+PASS Failed settlement displays unsaved status and does not announce credited crystals
+PASS R cannot silently discard a failed reward settlement
+PASS Leaving a failed result requires an explicit loss warning
+PASS Retry Save persists exactly135 crystals after write access is restored
+PASS Repeated settlement retries cannot duplicate crystals or lifetime counters
+PASS Results show final persisted wallet and reward despite either subscriber order
+PASS Victory results: no active TMP text overflow
+PASS Victory results: crisp existing SDF fonts with explicit sizes
+PASS Victory results: root Canvas scaling and pixel alignment are configured
+PASS Victory results: actual camera render width agrees with requested desktop resolution
+PASS Victory results: every active button remains inside the viewport
+PASS Victory Restart preserves saved reward once and begins a new unsettled expedition
+PASS Victory fixture starts actual short wave
+PASS Three actual escapes leave17HP without ending expedition
+PASS Real Victory includes final gold and authoritative100+34+1 crystal breakdown from12 kills/17HP
+PASS Repeated settlement retries cannot duplicate crystals or lifetime counters
+PASS Results show final persisted wallet and reward despite either subscriber order
+PASS Victory results: no active TMP text overflow
+PASS Victory results: crisp existing SDF fonts with explicit sizes
+PASS Victory results: root Canvas scaling and pixel alignment are configured
+PASS Victory results: actual camera render width agrees with requested desktop resolution
+PASS Victory results: every active button remains inside the viewport
+PASS Victory Return to Main Menu shows the same successfully persisted wallet
+PASS Victory main menu: one initialized persistent AudioManager
+PASS Victory main menu: original16-source SFX pool plus music/UI and one listener
+PASS Victory main menu: one Input System EventSystem
+PASS Victory main menu: pointer/click/navigation actions are assigned and enabled
+PASS Victory main menu: no missing scripts
+PASS Fatal Titan escape records final enemy/boss statistics and saved defeat with zero crystals
+PASS Defeat UI agrees with the successfully saved unchanged wallet
+PASS Defeat results: no active TMP text overflow
+PASS Defeat results: crisp existing SDF fonts with explicit sizes
+PASS Defeat results: root Canvas scaling and pixel alignment are configured
+PASS Defeat results: actual camera render width agrees with requested desktop resolution
+PASS Defeat results: every active button remains inside the viewport
+PASS Defeat Restart resets gameplay without granting crystals or recording another result
+PASS Fatal Titan escape records final enemy/boss statistics and saved defeat with zero crystals
+PASS Defeat UI agrees with the successfully saved unchanged wallet
+PASS Defeat results: no active TMP text overflow
+PASS Defeat results: crisp existing SDF fonts with explicit sizes
+PASS Defeat results: root Canvas scaling and pixel alignment are configured
+PASS Defeat results: actual camera render width agrees with requested desktop resolution
+PASS Defeat results: every active button remains inside the viewport
+PASS Defeat Return to Main Menu preserves accurate final lifetime totals and zero defeat rewards
+PASS Lifetime panel displays actual50% win rate after two victories/two defeats
+PASS Completed transitions: one initialized persistent AudioManager
+PASS Completed transitions: original16-source SFX pool plus music/UI and one listener
+PASS Completed transitions: one Input System EventSystem
+PASS Completed transitions: pointer/click/navigation actions are assigned and enabled
+PASS Completed transitions: no missing scripts
+PHASE 2
+PASS All test progression IO uses isolated Editor files, never development or standalone saves
+PASS Phase2 startup: one initialized persistent AudioManager
+PASS Phase2 startup: original16-source SFX pool plus music/UI and one listener
+PASS Phase2 startup: one Input System EventSystem
+PASS Phase2 startup: pointer/click/navigation actions are assigned and enabled
+PASS Phase2 startup: no missing scripts
+PASS A fresh Play Mode session cold-loads the saved wallet, ownership and lifetime totals from disk
+PASS Volume preferences survive another cold service initialization
+PASS Expected settlement write failure was reported without a runtime exception
+PASS Failed defeat settlement does not mutate lifetime counters
+PASS Unsaved navigation offers an explicit discard decision
+PASS Explicit discard returns safely to menu without falsely crediting or recording the lost result
+PASS Explicit discard: one initialized persistent AudioManager
+PASS Explicit discard: original16-source SFX pool plus music/UI and one listener
+PASS Explicit discard: one Input System EventSystem
+PASS Explicit discard: pointer/click/navigation actions are assigned and enabled
+PASS Explicit discard: no missing scripts
+PASS A valid primary takes precedence over an older backup without rewriting either
+PASS Backup recovery preserves damaged primary and exposes a player-facing recovery notice
+PASS First transaction after recovery preserves the valid backup instead of overwriting it with damaged primary
+PASS Recovered transaction persists across a cold disk reload
+PASS Settlement accepts and normalizes a valid expedition ID
+PASS Persisted expedition ID makes repeated settlement exactly-once
+PASS A gacha transaction between settlement retries does not duplicate expedition credit
+PASS Invalid settlement IDs and nonzero defeat rewards are rejected without mutation
+PASS Failed atomic gacha write returns no result and preserves in-memory currency/ownership
+PASS Failed result write leaves every lifetime counter and wallet unchanged
+PASS Both failed write paths preserve the original isolated primary bytes
+PASS Unsupported schema is refused with an explicit error and original file preserved
+PASS Invalid progression has a clear player-facing error and safe retry-load action
+PASS Invalid save cannot summon or claim a false successful unlock
+PASS Unknown permanent tower IDs are rejected as unsupported save data
+PASS A save missing a mandatory starter tower is rejected
+PASS Negative crystal balances cannot be loaded
+PASS Inconsistent finished-expedition counters cannot be loaded
+PASS Corrupt/failure fixtures never contaminate the completed integration save
+PASS Final main menu: one initialized persistent AudioManager
+PASS Final main menu: original16-source SFX pool plus music/UI and one listener
+PASS Final main menu: one Input System EventSystem
+PASS Final main menu: pointer/click/navigation actions are assigned and enabled
+PASS Final main menu: no missing scripts
+RESULT: 242 passed, 0 failures

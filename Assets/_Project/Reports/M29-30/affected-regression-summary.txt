@@ -1,0 +1,3 @@
+M29-30 executed affected combat/enemy suites; isolated saves
+Milestone 18.3/Run Earlier Combat Regression (Authored Map): 186 passed, 0 failed
+Milestone 18.3/Run Earlier Enemy Regression (Authored Map): 124 passed, 0 failed

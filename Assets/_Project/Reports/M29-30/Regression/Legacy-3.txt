@@ -1,0 +1,159 @@
+PASS Production standard wave/enemy/boss rosters are assigned
+PASS Production build20/gold350/castle20/debug logging off
+PASS Boss HUD hidden without a boss
+PASS Boss UI is nonblocking and reuses one EventSystem
+PASS Boss bar is below the existing WavePanel
+PASS Goblin King unchanged base HP/speed/reward/castle damage
+PASS Goblin King original ability assignment
+PASS Goblin King distinct appropriately scaled child model with unit gameplay root
+PASS Goblin King feet rest on terrain
+PASS Goblin King shared supported URP palette and bounded renderer count
+INFO Goblin King triangles=2740 renderers=7 dimensions=(2.54, 3.54, 1.66)
+PASS Goblin King Enemy trigger capsule targets without blocking placement
+PASS Goblin King visuals have no physical colliders or root motion
+PASS Goblin King exact scheduled-wave difficulty scaling
+PASS Goblin King HUD binds initialized life and correct Titan markers
+PASS Goblin King HUD displays full health and correct name
+PASS Goblin King health damage and event-driven fill update correctly
+PASS Goblin King hit flash uses property blocks
+PASS Goblin King existing target query acquires moved trigger and rejects out-of-range boss
+PASS Goblin King real projectile reaches visual impact point and applies existing damage/resistance
+PASS Goblin King immediate pool return and exact kill reward
+PASS Goblin King HUD clears on death before recycled life
+PASS Goblin King independent death VFX survives original pooling
+PASS Goblin King pooled visual flags/gait/materials reset
+PASS Goblin King original pool reuse gives fresh life/full HP/clean HUD
+PASS Goblin King in-flight arrow cannot hit a recycled boss life
+PASS Goblin King HUD disabling unsubscribes
+PASS Goblin King re-enabling HUD rebinds current boss
+PASS Goblin King unexpected LifeVersion change cannot retain stale binding
+PASS Alpha Wolf unchanged base HP/speed/reward/castle damage
+PASS Alpha Wolf original ability assignment
+PASS Alpha Wolf distinct appropriately scaled child model with unit gameplay root
+PASS Alpha Wolf feet rest on terrain
+PASS Alpha Wolf shared supported URP palette and bounded renderer count
+INFO Alpha Wolf triangles=2742 renderers=11 dimensions=(2.43, 2.49, 4.97)
+PASS Alpha Wolf Enemy trigger capsule targets without blocking placement
+PASS Alpha Wolf visuals have no physical colliders or root motion
+PASS Alpha Wolf exact scheduled-wave difficulty scaling
+PASS Alpha Wolf HUD binds initialized life and correct Titan markers
+PASS Alpha Wolf HUD displays full health and correct name
+PASS Alpha Wolf health damage and event-driven fill update correctly
+PASS Alpha Wolf hit flash uses property blocks
+PASS Alpha Wolf existing target query acquires moved trigger and rejects out-of-range boss
+PASS Alpha Wolf real projectile reaches visual impact point and applies existing damage/resistance
+PASS Alpha Wolf immediate pool return and exact kill reward
+PASS Alpha Wolf HUD clears on death before recycled life
+PASS Alpha Wolf independent death VFX survives original pooling
+PASS Alpha Wolf pooled visual flags/gait/materials reset
+PASS Alpha Wolf original pool reuse gives fresh life/full HP/clean HUD
+PASS Alpha Wolf in-flight arrow cannot hit a recycled boss life
+PASS Alpha Wolf HUD disabling unsubscribes
+PASS Alpha Wolf re-enabling HUD rebinds current boss
+PASS Alpha Wolf unexpected LifeVersion change cannot retain stale binding
+PASS Ancient Golem unchanged base HP/speed/reward/castle damage
+PASS Ancient Golem original ability assignment
+PASS Ancient Golem distinct appropriately scaled child model with unit gameplay root
+PASS Ancient Golem feet rest on terrain
+PASS Ancient Golem shared supported URP palette and bounded renderer count
+INFO Ancient Golem triangles=2658 renderers=5 dimensions=(3.49, 3.73, 1.57)
+PASS Ancient Golem Enemy trigger capsule targets without blocking placement
+PASS Ancient Golem visuals have no physical colliders or root motion
+PASS Ancient Golem exact scheduled-wave difficulty scaling
+PASS Ancient Golem HUD binds initialized life and correct Titan markers
+PASS Ancient Golem HUD displays full health and correct name
+PASS Ancient Golem health damage and event-driven fill update correctly
+PASS Ancient Golem hit flash uses property blocks
+PASS Ancient Golem existing target query acquires moved trigger and rejects out-of-range boss
+PASS Ancient Golem real projectile reaches visual impact point and applies existing damage/resistance
+PASS Ancient Golem immediate pool return and exact kill reward
+PASS Ancient Golem HUD clears on death before recycled life
+PASS Ancient Golem independent death VFX survives original pooling
+PASS Ancient Golem pooled visual flags/gait/materials reset
+PASS Ancient Golem original pool reuse gives fresh life/full HP/clean HUD
+PASS Ancient Golem in-flight arrow cannot hit a recycled boss life
+PASS Ancient Golem HUD disabling unsubscribes
+PASS Ancient Golem re-enabling HUD rebinds current boss
+PASS Ancient Golem unexpected LifeVersion change cannot retain stale binding
+PASS Corrupted Titan unchanged base HP/speed/reward/castle damage
+PASS Corrupted Titan original ability assignment
+PASS Corrupted Titan distinct appropriately scaled child model with unit gameplay root
+PASS Corrupted Titan feet rest on terrain
+PASS Corrupted Titan shared supported URP palette and bounded renderer count
+INFO Corrupted Titan triangles=2446 renderers=5 dimensions=(5.14, 5.52, 1.92)
+PASS Corrupted Titan Enemy trigger capsule targets without blocking placement
+PASS Corrupted Titan visuals have no physical colliders or root motion
+PASS Corrupted Titan exact scheduled-wave difficulty scaling
+PASS Corrupted Titan HUD binds initialized life and correct Titan markers
+PASS Corrupted Titan HUD displays full health and correct name
+PASS Corrupted Titan health damage and event-driven fill update correctly
+PASS Corrupted Titan hit flash uses property blocks
+PASS Corrupted Titan existing target query acquires moved trigger and rejects out-of-range boss
+PASS Corrupted Titan real projectile reaches visual impact point and applies existing damage/resistance
+PASS Corrupted Titan immediate pool return and exact kill reward
+PASS Corrupted Titan HUD clears on death before recycled life
+PASS Corrupted Titan independent death VFX survives original pooling
+PASS Corrupted Titan pooled visual flags/gait/materials reset
+PASS Corrupted Titan original pool reuse gives fresh life/full HP/clean HUD
+PASS Corrupted Titan in-flight arrow cannot hit a recycled boss life
+PASS Corrupted Titan HUD disabling unsubscribes
+PASS Corrupted Titan re-enabling HUD rebinds current boss
+PASS Corrupted Titan unexpected LifeVersion change cannot retain stale binding
+PASS Boss_GoblinKing(Clone) actual movement drives gait
+PASS Boss_GoblinKing(Clone) correct biped/quadruped limb rig
+PASS Boss_GoblinKing(Clone) Frost slows effective movement40%
+PASS Boss_GoblinKing(Clone) pause freezes movement, gait and authoritative ability timer
+PASS Boss_AlphaWolf(Clone) actual movement drives gait
+PASS Boss_AlphaWolf(Clone) correct biped/quadruped limb rig
+PASS Boss_AlphaWolf(Clone) Frost slows effective movement40%
+PASS Boss_AlphaWolf(Clone) pause freezes movement, gait and authoritative ability timer
+PASS Boss_AncientGolem(Clone) actual movement drives gait
+PASS Boss_AncientGolem(Clone) correct biped/quadruped limb rig
+PASS Boss_AncientGolem(Clone) Frost slows effective movement40%
+PASS Boss_AncientGolem(Clone) pause freezes movement, gait and authoritative ability timer
+PASS Boss_CorruptedTitan(Clone) actual movement drives gait
+PASS Boss_CorruptedTitan(Clone) correct biped/quadruped limb rig
+PASS Boss_CorruptedTitan(Clone) Frost slows effective movement40%
+PASS Boss_CorruptedTitan(Clone) pause freezes movement, gait and authoritative ability timer
+PASS Goblin King does not summon before eight seconds
+PASS Goblin King summons exactly two registered Goblins at eight seconds
+PASS Goblin King repeats two Goblins at original eight-second interval
+PASS Alpha has no speed trails before six seconds
+PASS Alpha burst1.6 and Frost0.6 multiply authoritatively with visible trails
+PASS Pause freezes burst duration without dropping its state
+PASS Alpha ends burst after two seconds and immediately disables trail rendering/emission
+PASS Ancient Golem exactly25% resistance with shield hit response
+PASS One nonlethal Titan hit crossing75/50 spawns six Wolves and one coalesced visual pulse
+PASS Titan corruption intensity follows health and thresholds latch
+PASS Already-triggered Titan thresholds never duplicate reinforcements
+PASS Titan25% threshold adds exactly three Wolves once
+PASS Lethal Titan hit creates no reinforcement activation
+PASS Reused Titan clears threshold and corruption state
+PASS Full-health lethal Titan hit crosses no alive-only thresholds
+PASS Start designated boss wave5
+PASS Wave5 spawns exactly one boss in its final scheduled slot
+PASS Real wave callback registers two Goblin reinforcements
+PASS Living summoned enemies prevent premature wave completion
+PASS Boss wave5 completes after all tracked enemies return (nonterminal fixture)
+PASS Start designated boss wave10
+PASS Wave10 spawns exactly one boss in its final scheduled slot
+PASS Boss wave10 completes after all tracked enemies return (nonterminal fixture)
+PASS Start designated boss wave15
+PASS Wave15 spawns exactly one boss in its final scheduled slot
+PASS Boss wave15 completes after all tracked enemies return (nonterminal fixture)
+PASS Start designated boss wave20
+PASS Wave20 spawns exactly one boss in its final scheduled slot
+PASS Boss wave20 completes after all tracked enemies return (nonterminal fixture)
+PASS Goblin King	 escape applies exact castle damage and no gold
+PASS Escape clears boss HUD without death VFX
+PASS Alpha Wolf escape applies exact castle damage and no gold
+PASS Escape clears boss HUD without death VFX
+PASS Ancient Golem escape applies exact castle damage and no gold
+PASS Escape clears boss HUD without death VFX
+PASS Corrupted Titan escape applies exact castle damage and no gold
+PASS Escape clears boss HUD without death VFX
+PASS Titan escape destroys full-health castle, stops spawning and clears HUD on defeat
+PASS No missing scripts in scene/models/pools/HUD
+PASS Original boss roster/wave assets never changed by runtime test setup
+INFO Temporary wave definitions, camera review poses, timer acceleration and castle resets were Play Mode only. No hardware profiling or developer visual acceptance is claimed.
+RESULT: 0 failures

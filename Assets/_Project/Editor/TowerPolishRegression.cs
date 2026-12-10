@@ -111,7 +111,7 @@ public static class TowerPolishRegression
         foreach (var t in Object.FindObjectsByType<TowerAttack>(FindObjectsSortMode.None)) t.enabled = false;
         ClearEnemies();
         foreach(var x in Wait(1.2f))yield return x;
-        int prewarmExpected=Mathf.Min(Field<PooledCombatEffect[]>(effects,"prewarmEffects").Length*Field<int>(effects,"prewarmPerEffect"),Field<int>(effects,"maxInstances"));
+        int prewarmExpected=Mathf.Min(Field<PooledCombatEffect[]>(effects,"prewarmEffects").Where(p=>p!=null).Sum(p=>Mathf.Max(Field<int>(effects,"prewarmPerEffect"),p.MinimumPrewarm)),Field<int>(effects,"maxInstances"));
         Check(effects.TotalCount == prewarmExpected && effects.ActiveCount == 0, "Configured cosmetic pools prewarm and return all initial test death effects");
         gold.AddGold(2000);
         var pointer = Object.FindFirstObjectByType<GroundPointer>(); pointer.enabled = false;
@@ -131,9 +131,12 @@ public static class TowerPolishRegression
             var coll = prefab.GetComponent<BoxCollider>();
             Check(prefab.layer == LayerMask.NameToLayer("Tower") && coll.size.x == widths[i] && coll.size.z == widths[i], kinds[i]+" exact stationary root collider");
             Check(preview.GetComponentsInChildren<MonoBehaviour>(true).Length==0 && preview.GetComponentsInChildren<Collider>(true).Length==0 && preview.GetComponentsInChildren<ParticleSystem>(true).Length==0, kinds[i]+" preview contains only visuals");
-            var realMeshes = prefab.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).OrderBy(m=>m.name).ToArray();
-            var previewMeshes = preview.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).OrderBy(m=>m.name).ToArray();
-            Check(realMeshes.SequenceEqual(previewMeshes), kinds[i]+" preview uses identical model meshes");
+            // Management/support feedback is deliberately absent from previews. Compare the authored
+            // artwork subtree exactly; keep the separate no-scripts/no-colliders preview assertions.
+            var realVisuals = prefab.transform.Find("Visuals"); var previewVisuals = preview.transform.Find("Visuals");
+            var realMeshes = realVisuals != null ? realVisuals.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).OrderBy(m=>m.name).ToArray() : Array.Empty<Mesh>();
+            var previewMeshes = previewVisuals != null ? previewVisuals.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).OrderBy(m=>m.name).ToArray() : Array.Empty<Mesh>();
+            Check(realMeshes.Length>0 && realMeshes.SequenceEqual(previewMeshes), kinds[i]+" preview uses identical authored model meshes");
             var previewInstance = Field<GameObject>(placement,"preview");
             Call(placement,"UpdatePreviewMaterial",true);
             Check(previewInstance.GetComponentsInChildren<Renderer>(true).All(r=>r.sharedMaterials.All(m=>m==Field<Material>(placement,"validMaterial"))), kinds[i]+" green preview feedback");

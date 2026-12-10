@@ -8,20 +8,20 @@ public static class ExpeditionRewardCalculator
         bool isVictory,
         int castleHealth,
         int totalKills)
-    {
-        if (!isVictory)
-            return 0;
+        => Breakdown(isVictory, castleHealth, totalKills).Total;
 
-        int healthBonus =
-            System.Math.Max(0, castleHealth)
-            * CrystalsPerCastleHealth;
+    public static ExpeditionRewardBreakdown Breakdown(bool isVictory, int castleHealth, int totalKills)
+        => isVictory ? new ExpeditionRewardBreakdown(VictoryBonus,
+            System.Math.Max(0, castleHealth) * CrystalsPerCastleHealth,
+            System.Math.Max(0, totalKills) / KillsPerCrystal) : new ExpeditionRewardBreakdown(0, 0, 0);
+}
 
-        int killBonus =
-            System.Math.Max(0, totalKills)
-            / KillsPerCrystal;
-
-        return VictoryBonus
-            + healthBonus
-            + killBonus;
-    }
+public readonly struct ExpeditionRewardBreakdown
+{
+    public int Base { get; }
+    public int Castle { get; }
+    public int Kills { get; }
+    public int Total => Base + Castle + Kills;
+    public ExpeditionRewardBreakdown(int baseReward, int castleBonus, int killBonus)
+    { Base = baseReward; Castle = castleBonus; Kills = killBonus; }
 }

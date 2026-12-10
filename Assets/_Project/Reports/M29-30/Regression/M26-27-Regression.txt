@@ -1,0 +1,105 @@
+Part20.4 / Milestones26-27 actual Play Mode presentation regression
+Isolated save: <project>/Library/M26-27-Isolated-5604508f5efe4ee8a1b2ac1db480e1fe
+PASS EmeraldForest: actual seeded procedural theme loaded
+PASS All-owned progression is confined to isolated Editor save
+PASS Archer: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Cannon: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Frost: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Arcane: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS WarBanner: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Storm: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Archer Tower: preview has no combat/aura/economy scripts or colliders
+PASS Archer Tower: preview uses the same authored model meshes
+PASS Archer Tower: original footprint and two placement/selection colliders retained
+PASS Cannon Tower: preview has no combat/aura/economy scripts or colliders
+PASS Cannon Tower: preview uses the same authored model meshes
+PASS Cannon Tower: original footprint and two placement/selection colliders retained
+PASS Frost Tower: preview has no combat/aura/economy scripts or colliders
+PASS Frost Tower: preview uses the same authored model meshes
+PASS Frost Tower: original footprint and two placement/selection colliders retained
+PASS Arcane Tower: preview has no combat/aura/economy scripts or colliders
+PASS Arcane Tower: preview uses the same authored model meshes
+PASS Arcane Tower: original footprint and two placement/selection colliders retained
+PASS War Banner: preview has no combat/aura/economy scripts or colliders
+PASS War Banner: preview uses the same authored model meshes
+PASS War Banner: original footprint and two placement/selection colliders retained
+PASS Storm Tower: preview has no combat/aura/economy scripts or colliders
+PASS Storm Tower: preview uses the same authored model meshes
+PASS Storm Tower: original footprint and two placement/selection colliders retained
+PASS Arcane L1 normal damage remains35, successful presentation emits once
+PASS Arcane pooled beam uses the actual captured origin and enemy impact point
+PASS Arcane boss multiplier2 and Ancient Golem resistance25% remain authoritative
+PASS Boss attack requests the stronger pooled impact family
+PASS Lethal Arcane damage pools enemy immediately but still emits original captured impact
+PASS Pooled enemy reuse restores health and does not move a previously captured beam endpoint
+PASS Storm actual chain accepts valid target
+PASS Storm target0:40damage with.7 falloff, max4 unique targets
+PASS Storm target1:40damage with.7 falloff, max4 unique targets
+PASS Storm target2:40damage with.7 falloff, max4 unique targets
+PASS Storm target3:40damage with.7 falloff, max4 unique targets
+PASS Storm target4:40damage with.7 falloff, max4 unique targets
+PASS Lightning follows actual successful nearest-neighbor order, no duplicate hits or extra physics search
+PASS Pooled lightning has bounded jagged segments with exact endpoints
+PASS Captured lightning has matching pooled dark outlines for snow/terrain contrast
+PASS Storm refuses a recycled upcoming life and emits no stale segment or damage beyond the invalid link
+PASS Banner buffs offensive tower and its single visual indicator by actual20%
+PASS Receiver halo and crest remain visible outside opaque foundation bounds without colliders
+PASS L1 banner ground aura matches actual5-unit radius
+PASS Banner purchase upgrade uses existing transaction
+PASS Banner L2 aura/receiver feedback update to radius6/30%
+PASS WarBanner: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Overlapping banners show only strongest40% contribution without stacking indicators
+PASS Selling strongest banner refunds the existing70% investment once
+PASS Selling stronger banner correctly reveals weaker30% visual contribution
+PASS Disabling last banner clears receiver and source aura indicators
+PASS Arcane Tower: next paid upgrade succeeds
+PASS Arcane Tower: next paid upgrade succeeds
+PASS Arcane Tower: L3 ornaments/gems change artwork without changing footprint/colliders
+PASS War Banner: next paid upgrade succeeds
+PASS War Banner: L3 ornaments/gems change artwork without changing footprint/colliders
+PASS Storm Tower: next paid upgrade succeeds
+PASS Storm Tower: next paid upgrade succeeds
+PASS Storm Tower: L3 ornaments/gems change artwork without changing footprint/colliders
+PASS L3 banner aura radius7 and40% contribution match real gameplay
+PASS Automatic L3 Arcane attack preserves70x2x.75 damage and firing animation path
+PASS Archer: existing projectile attack launches
+PASS Archer: projectile still deals configured damage
+PASS Cannon: existing projectile attack launches
+PASS Cannon: projectile still deals configured damage
+PASS Frost: existing projectile attack launches
+PASS Frost: projectile still deals configured damage
+PASS Frost slow/indicator remains active
+PASS Steady repeated beam attacks reuse prewarmed effects without growth/Instantiate per attack
+PASS Pause freezes pooled beam and tower animation using scaled time
+PASS Resume preserves selected2x simulation
+PASS 2x simulation finishes and returns the beam to its pool
+PASS Sold tower refunds once while its independent pooled beam survives
+PASS Independent beam finishes normally after its source tower is sold
+PASS Restart destroys old effects and buff indicators; no contributions persist
+PASS Actual restart retains gameplay scene1, resets350gold and1x
+PASS Updated six final identity sigils appear in actual collection without changing data
+PASS Summoning correctly presents persisted completed collection after visual integration
+PASS EmeraldForest: no missing scripts in loaded scene, pools, towers or previews
+PASS ScorchedCanyon: actual seeded procedural theme loaded
+PASS All-owned progression is confined to isolated Editor save
+PASS Archer: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Cannon: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Frost: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Arcane: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS WarBanner: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Storm: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS ScorchedCanyon: bounded pooled combat presentation functions
+PASS ScorchedCanyon: no missing scripts in loaded scene, pools, towers or previews
+PASS FrozenHighlands: actual seeded procedural theme loaded
+PASS All-owned progression is confined to isolated Editor save
+PASS Archer: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Cannon: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Frost: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Arcane: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS WarBanner: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS Storm: existing placement/ownership/physics/gold transaction constructs purchased tower
+PASS FrozenHighlands: bounded pooled combat presentation functions
+PASS FrozenHighlands: no missing scripts in loaded scene, pools, towers or previews
+PASS Saved production procedural settings restored
+PASS Production gold350/castle20/build20 restored
+RESULT: 102 passed, 0 failures

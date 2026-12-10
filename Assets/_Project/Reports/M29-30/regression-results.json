@@ -1,0 +1,90 @@
+{
+  "source": "Actual rendered Unity 6000.3.29f1 macOS Editor; completed task run reports",
+  "finalSuites": [
+    {
+      "suite": "Management",
+      "report": "Regression/Legacy-0.txt",
+      "passed": 97,
+      "failed": 0
+    },
+    {
+      "suite": "Combat/VFX (corrected expectations)",
+      "report": "Regression/Affected-Part12.5Regression.txt",
+      "passed": 186,
+      "failed": 0
+    },
+    {
+      "suite": "Enemies (corrected prewarm expectation)",
+      "report": "Regression/Affected-M16.3-VisualRegression.txt",
+      "passed": 124,
+      "failed": 0
+    },
+    {
+      "suite": "Bosses",
+      "report": "Regression/Legacy-3.txt",
+      "passed": 153,
+      "failed": 0
+    },
+    {
+      "suite": "Themes/procedural",
+      "report": "Regression/Legacy-4.txt",
+      "passed": 251,
+      "failed": 0
+    },
+    {
+      "suite": "Victory/defeat loop",
+      "report": "Regression/M19.3-LoopRegression.txt",
+      "passed": 72,
+      "failed": 0
+    },
+    {
+      "suite": "UI/restart",
+      "report": "Regression/M19.3-UIRegression.txt",
+      "passed": 109,
+      "failed": 0
+    },
+    {
+      "suite": "Progression",
+      "report": "Regression/M24-25-Regression.txt",
+      "passed": 242,
+      "failed": 0
+    },
+    {
+      "suite": "Advanced presentation",
+      "report": "Regression/M26-27-Regression.txt",
+      "passed": 102,
+      "failed": 0
+    },
+    {
+      "suite": "Audio runtime",
+      "report": "Regression/M28.3-Regression.txt",
+      "passed": 136,
+      "failed": 0
+    },
+    {
+      "suite": "Focused safety/lifecycle",
+      "report": "safety-regression.txt",
+      "passed": 82,
+      "failed": 0
+    },
+    {
+      "suite": "Restored production audit",
+      "report": "production-audit.txt",
+      "passed": 58,
+      "failed": 0
+    },
+    {
+      "suite": "Saved audio configuration audit",
+      "report": "audio-configuration-audit.txt",
+      "passed": 33,
+      "failed": 0
+    }
+  ],
+  "finalRegressionAssertions": 1554,
+  "productionAuditAssertions": 91,
+  "firstComprehensiveFailures": {
+    "combat": 4,
+    "enemy": 1,
+    "reason": "Obsolete prewarm minimum and whole-prefab preview expectations; corrected test assertions and rerun reports retained separately."
+  }
+}

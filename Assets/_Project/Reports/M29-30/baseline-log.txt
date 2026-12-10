@@ -1,0 +1,19 @@
+baseline actual rendered macOS Editor Play Mode
+START Idle towers=0 population=0 seed=12345
+DONE Idle meanMs=5.113 samples=2932
+START Early towers=6 population=8 seed=12345
+DONE Early meanMs=5.375 samples=2791
+START Mid towers=18 population=24 seed=12345
+DONE Mid meanMs=5.768 samples=2599
+START Late towers=30 population=40 seed=12345
+DONE Late meanMs=5.988 samples=2507
+START Stress30 towers=30 population=30 seed=12345
+DONE Stress30 meanMs=5.839 samples=2569
+START Stress60 towers=30 population=60 seed=12345
+DONE Stress60 meanMs=6.055 samples=2477
+START Stress90 towers=30 population=90 seed=12345
+DONE Stress90 meanMs=6.206 samples=2417
+START Stress120 towers=30 population=120 seed=12345
+DONE Stress120 meanMs=6.213 samples=2414
+START Late2x towers=30 population=40 seed=12345
+DONE Late2x meanMs=6.139 samples=2443

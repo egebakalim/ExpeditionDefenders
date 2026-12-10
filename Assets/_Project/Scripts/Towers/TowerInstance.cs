@@ -34,6 +34,7 @@ public class TowerInstance : MonoBehaviour
 
     public event Action<TowerInstance> StatisticsChanged;
     public event Action<TowerInstance> Upgraded;
+    public event Action<TowerInstance> Sold;
     public event Action<TowerInstance> BecameUnavailable;
 
     private void Awake() { attack = GetComponent<TowerAttack>(); }
@@ -88,6 +89,7 @@ public class TowerInstance : MonoBehaviour
         BecameUnavailable?.Invoke(this);
         gameObject.SetActive(false);
         goldManager.AddGold(refund);
+        Sold?.Invoke(this); // Confirmed refund; presentation must not infer a sale from OnDisable.
         Destroy(gameObject);
         return true;
     }

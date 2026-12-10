@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class TowerTargeting : MonoBehaviour
 {
+    private static readonly Unity.Profiling.ProfilerMarker PerformanceMarker = new Unity.Profiling.ProfilerMarker("ED.Targeting");
+
     [Header("Targeting Settings")]
     [SerializeField] private LayerMask enemyMask;
 
@@ -11,6 +13,7 @@ public class TowerTargeting : MonoBehaviour
 
     public EnemyHealth FindTarget(float range)
     {
+        using var performanceSample = PerformanceMarker.Auto();
         // EnemyMovement changes transforms directly. Flush those changes before
         // querying collider positions when automatic physics syncing is disabled.
         Physics.SyncTransforms();

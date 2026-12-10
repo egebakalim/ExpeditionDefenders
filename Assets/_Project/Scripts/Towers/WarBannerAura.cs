@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(TowerInstance))]
 public class WarBannerAura : MonoBehaviour
 {
+    private static readonly Unity.Profiling.ProfilerMarker PerformanceMarker = new Unity.Profiling.ProfilerMarker("ED.BannerQuery");
+
     [Header("Attack Speed Bonuses (fractions)")]
     [SerializeField, Range(0f, 1f)] private float level1Bonus = .2f;
     [SerializeField, Range(0f, 1f)] private float level2Bonus = .3f;
@@ -32,6 +34,7 @@ public class WarBannerAura : MonoBehaviour
     // Pure query: no permanent modifications to shared TowerData or target towers.
     public static float GetAttackSpeedMultiplier(TowerInstance receiver)
     {
+        using var performanceSample = PerformanceMarker.Auto();
         if (receiver == null || !receiver.IsConstructed || receiver.IsSold ||
             !receiver.isActiveAndEnabled || receiver.GetComponent<WarBannerAura>() != null)
             return 1f;

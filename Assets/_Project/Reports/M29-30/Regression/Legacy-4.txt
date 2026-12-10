@@ -1,0 +1,265 @@
+Milestone18.3 executed Play Mode regression
+PHASE 0 Emerald Forest seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Same master seed retains identical visible road geometry across themes
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS 2048 actual route-generator seeds are deterministic, constrained and non-self-intersecting with road-width clearance
+PASS Dedicated theme stream covers all three themes without changing UnityEngine.Random global state
+PASS 128 actual obstacle-sampler seeds place20 complete separated footprints with original road clearance
+PASS 1000 seeded enemy selections remain independent of theme/decorative random draws
+PASS Empty optional decorative variants are skipped without a generation error
+PASS Missing optional meshes are skipped and keep visible authoritative obstacle fallback
+PASS Temporary theme lighting and camera clear settings restore when their scope is destroyed
+PASS Archer has usable open free-form building space
+PASS Archer actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Cannon has usable open free-form building space
+PASS Cannon actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Frost has usable open free-form building space
+PASS Frost actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Placement rejects enemy road, physical obstacles and battlefield exterior
+PASS Toggling decorative vegetation cannot change otherwise legal placements
+PASS Real pooled enemy movement follows the generated route and advances PathProgress
+PASS Constructed Archer acquires moved collider, hits25 four times, pools kill and awards exactly10
+PASS Archer Tower upgrades through existing economy
+PASS Cannon Tower upgrades through existing economy
+PASS Frost Tower upgrades through existing economy
+PASS Selling refunds the existing70% investment exactly once
+PASS Goblin King spawns with scaled stats and bound health bar on generated route
+PASS King summons exactly two pooled reinforcements on procedural map
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Alpha Wolf spawns with scaled stats and bound health bar on generated route
+PASS Alpha burst and Frost combination preserve effective speed and VFX
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Ancient Golem spawns with scaled stats and bound health bar on generated route
+PASS Golem resistance remains exactly25%
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Corrupted Titan spawns with scaled stats and bound health bar on generated route
+PASS Titan multi-threshold hit summons six tracked Wolves once
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Actual Start Wave HUD click starts generated-route expedition
+PASS Build countdown and Start Wave respect pause on all themes
+PASS Build countdown automatically starts next procedural-map wave
+PASS Titan escape destroys full-health castle, pays no gold and stops spawning/defeated combat
+PASS No missing scripts in generated environment, enemies, towers or HUD
+INFO Emerald Forest: renderers=27 decorations=330 owned meshes=5
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 1 Scorched Canyon seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Same master seed retains identical visible road geometry across themes
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS Archer has usable open free-form building space
+PASS Archer actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Cannon has usable open free-form building space
+PASS Cannon actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Frost has usable open free-form building space
+PASS Frost actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Placement rejects enemy road, physical obstacles and battlefield exterior
+PASS Toggling decorative vegetation cannot change otherwise legal placements
+PASS Real pooled enemy movement follows the generated route and advances PathProgress
+PASS Constructed Archer acquires moved collider, hits25 four times, pools kill and awards exactly10
+PASS Archer Tower upgrades through existing economy
+PASS Cannon Tower upgrades through existing economy
+PASS Frost Tower upgrades through existing economy
+PASS Selling refunds the existing70% investment exactly once
+PASS Goblin King spawns with scaled stats and bound health bar on generated route
+PASS King summons exactly two pooled reinforcements on procedural map
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Alpha Wolf spawns with scaled stats and bound health bar on generated route
+PASS Alpha burst and Frost combination preserve effective speed and VFX
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Ancient Golem spawns with scaled stats and bound health bar on generated route
+PASS Golem resistance remains exactly25%
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Corrupted Titan spawns with scaled stats and bound health bar on generated route
+PASS Titan multi-threshold hit summons six tracked Wolves once
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Actual Start Wave HUD click starts generated-route expedition
+PASS Build countdown and Start Wave respect pause on all themes
+PASS Build countdown automatically starts next procedural-map wave
+PASS Titan escape destroys full-health castle, pays no gold and stops spawning/defeated combat
+PASS No missing scripts in generated environment, enemies, towers or HUD
+INFO Scorched Canyon: renderers=28 decorations=205 owned meshes=5
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 2 Frozen Highlands seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Same master seed retains identical visible road geometry across themes
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS Archer has usable open free-form building space
+PASS Archer actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Cannon has usable open free-form building space
+PASS Cannon actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Frost has usable open free-form building space
+PASS Frost actual purchase uses correct prefab/cost and prevents tower overlap
+PASS Placement rejects enemy road, physical obstacles and battlefield exterior
+PASS Toggling decorative vegetation cannot change otherwise legal placements
+PASS Real pooled enemy movement follows the generated route and advances PathProgress
+PASS Constructed Archer acquires moved collider, hits25 four times, pools kill and awards exactly10
+PASS Archer Tower upgrades through existing economy
+PASS Cannon Tower upgrades through existing economy
+PASS Frost Tower upgrades through existing economy
+PASS Selling refunds the existing70% investment exactly once
+PASS Goblin King spawns with scaled stats and bound health bar on generated route
+PASS King summons exactly two pooled reinforcements on procedural map
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Alpha Wolf spawns with scaled stats and bound health bar on generated route
+PASS Alpha burst and Frost combination preserve effective speed and VFX
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Ancient Golem spawns with scaled stats and bound health bar on generated route
+PASS Golem resistance remains exactly25%
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Corrupted Titan spawns with scaled stats and bound health bar on generated route
+PASS Titan multi-threshold hit summons six tracked Wolves once
+PASS Summoned reinforcements follow generated waypoints
+PASS Boss HUD clears immediately and independent death VFX survive pooling
+PASS Actual Start Wave HUD click starts generated-route expedition
+PASS Build countdown and Start Wave respect pause on all themes
+PASS Build countdown automatically starts next procedural-map wave
+PASS Titan escape destroys full-health castle, pays no gold and stops spawning/defeated combat
+PASS No missing scripts in generated environment, enemies, towers or HUD
+INFO Frozen Highlands: renderers=28 decorations=235 owned meshes=5
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 3 Emerald Forest seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Same master seed retains identical visible road geometry across themes
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS Repeated same theme/seed reproduces exact decoration mesh layout
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 4 Frozen Highlands seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Same master seed retains identical visible road geometry across themes
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 5 Scorched Canyon seed=54321
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Different master seed produces a different route
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Forced or dedicated-seed random theme selection matches Inspector configuration
+PASS Rotated artwork fits inside each unchanged blocking footprint
+PASS Full requested decoration layout is batched and collider-free on IgnoreRaycast
+PASS External framing adds no Ground colliders or out-of-map building surface
+PASS All generated environment renderers use supported assigned shaders
+PASS Live portal/castle anchors align exactly to generated route endpoints
+PASS Existing portal and castle artwork orient to the generated route
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 6 Emerald Forest (authored) seed=0
+PASS GenerateOnStart off retains original authored map
+PASS Fallback path, wave and enemy initialization remain functional
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 7 Emerald Forest (authored) seed=0
+PASS Invalid startup references safely retain authored map with informative validation warnings
+PASS Fallback path, wave and enemy initialization remain functional
+PASS Scene reload releases generated road/terrain/batched art meshes
+PHASE 8 Unthemed expedition seed=12345
+PASS Early initialization succeeds using enabled/activeInHierarchy validation
+PASS Original ten-waypoint route geometry/length/clearance constraints are preserved
+PASS Original independent enemy-selection seed stream is unchanged
+PASS Continuous50x50 Ground collider has its non-trigger raycast surface atY0
+PASS Ground remains continuous underneath the entire road
+PASS Continuous EnemyPath collider coverage includes full width, turns and end caps
+PASS Road inner-edge artwork exactly covers original collision union, without gaps or overlaps
+PASS Road surface stays atY.02 without a coplanar duplicate
+PASS Theme choice preserves exact gameplay obstacle positions and footprints
+PASS All20 complete obstacle footprints respect road clearance and protected endpoints
+PASS Authoritative obstacles use primitive BuildObstacle colliders
+PASS Missing optional theme/art references retain visible valid obstacle placeholders without preventing generation
+PASS Scene reload releases generated road/terrain/batched art meshes
+RESULT: 0 failures

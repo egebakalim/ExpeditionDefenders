@@ -9,6 +9,9 @@ public static class ProgressionSaveSystem
 {
     private static ProgressionSaveData current;
     private static bool loadedFromBackup;
+    private static bool transactionInProgress;
+    public static event Action Changed;
+    public static string RecoveryNotice { get; private set; }
 
     public const int GachaCost = 100;
     private static readonly string[] unlockableTowerIds = { "arcane", "war_banner", "storm" };
@@ -20,7 +23,19 @@ public static class ProgressionSaveSystem
                Array.IndexOf(unlockableTowerIds, towerId) >= 0;
     }
 
-    public static string SavePath => Path.Combine(Application.persistentDataPath,
+    private static string SaveDirectory
+    {
+        get
+        {
+#if UNITY_EDITOR
+            // Opt-in integration fixtures never read or write the developer's real progression.
+            string isolated = UnityEditor.SessionState.GetString("ExpeditionDefenders.IsolatedSaveDirectory", "");
+            if (!string.IsNullOrEmpty(isolated)) return isolated;
+#endif
+            return Application.persistentDataPath;
+        }
+    }
+    public static string SavePath => Path.Combine(SaveDirectory,
         Application.isEditor ? "progression.editor.json" : "progression.json");
     public static string BackupPath => SavePath + ".bak";
 
@@ -29,6 +44,9 @@ public static class ProgressionSaveSystem
     {
         current = null;
         loadedFromBackup = false;
+        transactionInProgress = false;
+        RecoveryNotice = null;
+        Changed = null;
     }
 
     // Return a detached copy, so callers cannot mutate the authoritative wallet.
@@ -58,6 +76,15 @@ public static class ProgressionSaveSystem
     public static bool TryPullTower(out string unlockedTowerId, out string error)
     {
         unlockedTowerId = null;
+        if (transactionInProgress) { error = "A progression transaction is already in progress."; return false; }
+        transactionInProgress = true;
+        try { return PullTower(out unlockedTowerId, out error); }
+        finally { transactionInProgress = false; }
+    }
+
+    private static bool PullTower(out string unlockedTowerId, out string error)
+    {
+        unlockedTowerId = null;
         if (!TryLoad(out error)) return false;
 
         var remaining = new List<string>(unlockableTowerIds.Length);
@@ -83,10 +110,20 @@ public static class ProgressionSaveSystem
         if (!TryWrite(candidate, out error)) return false;
         current = candidate;
         unlockedTowerId = selected;
+        Changed?.Invoke();
         return true;
     }
 
     public static bool TryRecordExpedition(string expeditionId, bool victory,
+        int reward, int kills, out string error)
+    {
+        if (transactionInProgress) { error = "A progression transaction is already in progress."; return false; }
+        transactionInProgress = true;
+        try { return RecordExpedition(expeditionId, victory, reward, kills, out error); }
+        finally { transactionInProgress = false; }
+    }
+
+    private static bool RecordExpedition(string expeditionId, bool victory,
         int reward, int kills, out string error)
     {
         error = null;
@@ -124,6 +161,7 @@ public static class ProgressionSaveSystem
 
         if (!TryWrite(candidate, out error)) return false;
         current = candidate;
+        Changed?.Invoke();
         return true;
     }
 
@@ -157,6 +195,7 @@ public static class ProgressionSaveSystem
         {
             current = backup;
             loadedFromBackup = true;
+            RecoveryNotice = "Progression recovered from backup. The latest transaction may have been lost. Existing files were preserved.";
             Debug.LogWarning("Progression recovered from backup. " +
                 "The latest transaction may have been lost. " + primaryError);
             return true;
@@ -201,7 +240,7 @@ public static class ProgressionSaveSystem
 
         var ids = new HashSet<string>(StringComparer.Ordinal);
         foreach (string id in data.unlockedTowerIds)
-            if (string.IsNullOrWhiteSpace(id) || !ids.Add(id)) return false;
+            if (string.IsNullOrWhiteSpace(id) || !IsKnownTowerId(id) || !ids.Add(id)) return false;
         if (!ids.Contains("archer") || !ids.Contains("cannon") || !ids.Contains("frost"))
             return false;
 
@@ -221,7 +260,7 @@ public static class ProgressionSaveSystem
         string temporaryPath = SavePath + ".tmp";
         try
         {
-            Directory.CreateDirectory(Application.persistentDataPath);
+            Directory.CreateDirectory(SaveDirectory);
             byte[] bytes = Encoding.UTF8.GetBytes(JsonUtility.ToJson(candidate, true));
             using (var stream = new FileStream(temporaryPath, FileMode.Create,
                 FileAccess.Write, FileShare.None))

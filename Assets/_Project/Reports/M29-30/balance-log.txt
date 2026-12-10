@@ -1,0 +1,5 @@
+balance actual rendered macOS Editor Play Mode
+DONE 0 Starter only: Victory waves=20/20 HP=20 gameSeconds=786.04 realSeconds=98.34
+DONE 1 All six mixed: Victory waves=20/20 HP=20 gameSeconds=781.06 realSeconds=97.58
+DONE 2 Starter alternate seed/theme: Victory waves=20/20 HP=20 gameSeconds=1071.84 realSeconds=133.93
+DONE 3 Intentionally undefended: Defeat waves=2/20 HP=0 gameSeconds=106.22 realSeconds=13.22

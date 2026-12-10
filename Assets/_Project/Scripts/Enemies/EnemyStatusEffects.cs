@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyHealth))]
 public class EnemyStatusEffects : MonoBehaviour
 {
+    private static readonly Unity.Profiling.ProfilerMarker PerformanceMarker = new Unity.Profiling.ProfilerMarker("ED.StatusRefresh");
+
     [SerializeField] private GameObject slowIndicator;
 
     // Each strength keeps its own expiry so a weaker application cannot replace a stronger one.
@@ -83,6 +85,7 @@ public class EnemyStatusEffects : MonoBehaviour
 
     private void RefreshEffects()
     {
+        using var performanceSample = PerformanceMarker.Auto();
         float strongest = 0f;
         expiredStrengths.Clear();
         foreach (var slow in slows)

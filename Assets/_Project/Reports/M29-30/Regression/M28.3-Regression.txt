@@ -1,0 +1,140 @@
+Milestone28.3 actual Unity Play Mode audio regression
+Isolated saves: <project>/Library/M28.3-Isolated-9a89178520144dd4a88588d871cd3583
+No subjective listening assessment.
+PASS Direct MainMenu start: one persistent AudioManager
+PASS Direct MainMenu start: bounded18 sources/16 SFX voices
+PASS Direct MainMenu start: correct nonspatial source configuration
+PASS Direct MainMenu start: mixer routing
+PASS Menu selects Emerald Frontier
+PASS ArcherFire: valid mono imported clip
+PASS ArcherImpact: valid mono imported clip
+PASS CannonFire: valid mono imported clip
+PASS CannonImpact: valid mono imported clip
+PASS FrostFire: valid mono imported clip
+PASS FrostImpact: valid mono imported clip
+PASS ArcaneFire: valid mono imported clip
+PASS ArcaneImpact: valid mono imported clip
+PASS BannerActivate: valid mono imported clip
+PASS StormFire: valid mono imported clip
+PASS StormImpact: valid mono imported clip
+PASS EnemyDeath: valid mono imported clip
+PASS CastleDamage: valid mono imported clip
+PASS BossArrival: valid mono imported clip
+PASS KingSummon: valid mono imported clip
+PASS AlphaBurst: valid mono imported clip
+PASS GolemShield: valid mono imported clip
+PASS TitanSummon: valid mono imported clip
+PASS WaveStart: valid mono imported clip
+PASS WaveComplete: valid mono imported clip
+PASS Victory: valid mono imported clip
+PASS Defeat: valid mono imported clip
+PASS Build: valid mono imported clip
+PASS Upgrade: valid mono imported clip
+PASS Sell: valid mono imported clip
+PASS Invalid: valid mono imported clip
+PASS InsufficientGold: valid mono imported clip
+PASS UIHover: valid mono imported clip
+PASS UIClick: valid mono imported clip
+PASS UINavigate: valid mono imported clip
+PASS UIConfirm: valid mono imported clip
+PASS UIFail: valid mono imported clip
+PASS SummonAnticipation: valid mono imported clip
+PASS UnlockReveal: valid mono imported clip
+PASS Every cue has a catalog entry
+PASS Panel navigation plays once without restarting menu music
+PASS master: actual settings slider changes intended mixer parameter
+PASS music: actual settings slider changes intended mixer parameter
+PASS sfx: actual settings slider changes intended mixer parameter
+PASS ui: actual settings slider changes intended mixer parameter
+PASS Failed persistent transaction emits failure only, no anticipation/reveal
+PASS Saved summon 1: anticipation after commit
+PASS Summon 1: reveal ID persisted
+PASS Saved summon 1: one reveal cue
+PASS Saved summon 2: anticipation after commit
+PASS Summon 2: reveal ID persisted
+PASS Saved summon 2: one reveal cue
+PASS Saved summon 3: anticipation after commit
+PASS Summon 3: reveal ID persisted
+PASS Saved summon 3: one reveal cue
+PASS Menu to expedition: one persistent AudioManager
+PASS Menu to expedition: bounded18 sources/16 SFX voices
+PASS Menu to expedition: correct nonspatial source configuration
+PASS Menu to expedition: mixer routing
+PASS Expedition track changes at normal pitch
+PASS Archer: actual free-form placement/purchase transaction succeeds
+PASS Archer: confirmed construction audio once
+PASS Archer: confirmed impact follows actual damage
+PASS Cannon: actual free-form placement/purchase transaction succeeds
+PASS Cannon: confirmed construction audio once
+PASS Cannon: confirmed impact follows actual damage
+PASS Frost: actual free-form placement/purchase transaction succeeds
+PASS Frost: confirmed construction audio once
+PASS Frost: confirmed impact follows actual damage
+PASS Arcane: actual free-form placement/purchase transaction succeeds
+PASS Arcane: confirmed construction audio once
+PASS Arcane: confirmed impact follows actual damage
+PASS Storm: actual free-form placement/purchase transaction succeeds
+PASS Storm: confirmed construction audio once
+PASS Storm: confirmed impact follows actual damage
+PASS Three-link Storm produces one discharge and rate-limited secondary cue
+PASS WarBanner: actual free-form placement/purchase transaction succeeds
+PASS WarBanner: confirmed construction audio once
+PASS Paid Banner activation plays once
+PASS Continuous Banner aura does not emit per-frame sounds
+PASS Overlapping construction attempts emit one rate-limited invalid-location cue
+PASS Observer rebind preserves committed upgrade cue with no duplicate subscriptions
+PASS Rejected upgrade emits no upgrade success
+PASS Repeated insufficient-gold attempts rate-limit rejection audio
+PASS Real pooled arrow launches for miss fixture
+PASS Lost/recycled target produces no successful-hit cue
+PASS Real arrow launches before sale
+PASS Confirmed sale/refund plays once after tower deactivation
+PASS In-flight projectile audio/damage survives sold tower
+PASS Enemy death cue follows actual kill and immediate return to pool
+PASS Real castle damage produces feedback
+PASS Wave 5: initialized boss arrival cue
+PASS Wave 5: authoritative boss ability/passive resistance cue
+PASS Wave 10: initialized boss arrival cue
+PASS Wave 10: authoritative boss ability/passive resistance cue
+PASS Wave 15: initialized boss arrival cue
+PASS Wave 15: authoritative boss ability/passive resistance cue
+PASS Wave 20: initialized boss arrival cue
+PASS Wave 20: authoritative boss ability/passive resistance cue
+PASS Pause tracks only valid playing gameplay voices
+PASS Pause rejects new combat and permits UI
+PASS Music keeps playing at normal speed while paused
+PASS Resume restores explicitly paused voices
+PASS 2x affects gameplay event timing without doubling audio pitch
+PASS Dense combat respects voice and aggregate-gain budgets
+PASS Important boss cue steals low-priority saturated voices
+PASS Dense combat: one persistent AudioManager
+PASS Dense combat: bounded18 sources/16 SFX voices
+PASS Dense combat: correct nonspatial source configuration
+PASS Dense combat: mixer routing
+PASS Short runtime-only wave starts through authoritative API
+PASS Actual wave start/completion cues once
+PASS Victory stops combat and starts exactly one terminal cue at timeScale0
+PASS Victory terminal source is playing while timeScale is zero
+PASS Terminal latch prevents duplicate result and stale combat resumption
+PASS Results UI remains audible
+PASS Actual restart retains singleton and clears old expedition audio
+PASS Restart: one persistent AudioManager
+PASS Restart: bounded18 sources/16 SFX voices
+PASS Restart: correct nonspatial source configuration
+PASS Restart: mixer routing
+PASS Real defeat while paused stops paused combat and plays terminal cue once
+PASS Defeat cannot resume combat or repeat cue
+PASS Actual results navigation restores menu music and resets pause/terminal state
+PASS Return to MainMenu: one persistent AudioManager
+PASS Return to MainMenu: bounded18 sources/16 SFX voices
+PASS Return to MainMenu: correct nonspatial source configuration
+PASS Return to MainMenu: mixer routing
+PASS No missing scripts after full audio scene lifecycle
+PASS Direct cold GameScene start has catalog and correct expedition music
+PASS All four volume preferences survive cold AudioManager initialization
+PASS Committed unlocks survive cold disk load in isolated fixture
+PASS Cold initialization: one persistent AudioManager
+PASS Cold initialization: bounded18 sources/16 SFX voices
+PASS Cold initialization: correct nonspatial source configuration
+PASS Cold initialization: mixer routing
+RESULT: 136 passed, 0 failures

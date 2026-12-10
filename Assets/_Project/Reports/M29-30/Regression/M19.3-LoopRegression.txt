@@ -1,0 +1,77 @@
+Milestone19.3 authoritative victory/defeat verification
+PHASE 0
+PASS Fresh expedition starts Playing at1x with initialized statistics
+PASS Gameplay scene is enabled in the active build scene list
+PASS Real wave1 starts through WaveManager
+PASS Real wave1 completes only after its tracked enemies return
+PASS Real wave2 starts through WaveManager
+PASS Real wave2 completes only after its tracked enemies return
+PASS Final wave reward is awarded before Victory notification and included in statistics
+PASS All configured waves complete with no enemies and a living castle: exactly one real Victory
+PASS Terminal state cannot be resumed or re-notified through pause/speed/completion controls
+PASS Both statistics timers freeze after the terminal result
+PASS Terminal spawning is disabled and no missing scripts exist
+PHASE 1
+PASS Fresh expedition starts Playing at1x with initialized statistics
+PASS Gameplay scene is enabled in the active build scene list
+PASS Real wave1 starts through WaveManager
+PASS Real wave1 completes only after its tracked enemies return
+PASS Real wave2 starts through WaveManager
+PASS Real wave2 completes only after its tracked enemies return
+PASS Real wave3 starts through WaveManager
+PASS Real wave3 completes only after its tracked enemies return
+PASS Real wave4 starts through WaveManager
+PASS Real wave4 completes only after its tracked enemies return
+PASS Real wave5 starts through WaveManager
+PASS Real wave5 completes only after its tracked enemies return
+PASS Real wave6 starts through WaveManager
+PASS Real wave6 completes only after its tracked enemies return
+PASS Real wave7 starts through WaveManager
+PASS Real wave7 completes only after its tracked enemies return
+PASS Real wave8 starts through WaveManager
+PASS Real wave8 completes only after its tracked enemies return
+PASS Real wave9 starts through WaveManager
+PASS Real wave9 completes only after its tracked enemies return
+PASS Real wave10 starts through WaveManager
+PASS Real wave10 completes only after its tracked enemies return
+PASS Real wave11 starts through WaveManager
+PASS Real wave11 completes only after its tracked enemies return
+PASS Real wave12 starts through WaveManager
+PASS Real wave12 completes only after its tracked enemies return
+PASS Real wave13 starts through WaveManager
+PASS Real wave13 completes only after its tracked enemies return
+PASS Real wave14 starts through WaveManager
+PASS Real wave14 completes only after its tracked enemies return
+PASS Real wave15 starts through WaveManager
+PASS Real wave15 completes only after its tracked enemies return
+PASS Real wave16 starts through WaveManager
+PASS Real wave16 completes only after its tracked enemies return
+PASS Real wave17 starts through WaveManager
+PASS Real wave17 completes only after its tracked enemies return
+PASS Real wave18 starts through WaveManager
+PASS Real wave18 completes only after its tracked enemies return
+PASS Real wave19 starts through WaveManager
+PASS Real wave19 completes only after its tracked enemies return
+PASS Real wave20 starts through WaveManager
+PASS Final scheduled slot contains the actual Corrupted Titan
+PASS Alive Titan75% threshold creates three registered Wolves
+PASS Surviving final-boss reinforcements prevent premature victory
+PASS Real wave20 completes only after its tracked enemies return
+PASS Final wave reward is awarded before Victory notification and included in statistics
+PASS All configured waves complete with no enemies and a living castle: exactly one real Victory
+PASS Twenty-wave short fixture includes all four bosses and all three summoned Wolves in actual statistics
+PASS Terminal state cannot be resumed or re-notified through pause/speed/completion controls
+PASS Both statistics timers freeze after the terminal result
+PASS Terminal spawning is disabled and no missing scripts exist
+PHASE 2
+PASS Fresh expedition starts Playing at1x with initialized statistics
+PASS Gameplay scene is enabled in the active build scene list
+PASS Defeat fixture starts a real active wave coroutine
+PASS Standard castle starts at full20HP
+PASS Corrupted Titan escape destroys the full-health castle and emits Defeat once
+PASS Final escaped enemy and boss are counted before synchronous Defeat notification
+PASS Defeat stops wave coroutines and further spawning
+PASS Terminal state cannot be resumed or re-notified through pause/speed/completion controls
+PASS Both statistics timers freeze after the terminal result
+PASS Terminal spawning is disabled and no missing scripts exist
+RESULT: 0 failures

@@ -281,6 +281,7 @@ GameObject:
   - component: {fileID: 2757836384695865476}
   - component: {fileID: 3849482662255270232}
   - component: {fileID: 928928140842002565}
+  - component: {fileID: 8843854059794217499}
   m_Layer: 2
   m_Name: Projectile_Arrow
   m_TagString: Untagged
@@ -332,6 +333,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileVisuals
   impactEffect: {fileID: 673380742056561718, guid: 882ba06c364a2416faa0fcdef25bca8d, type: 3}
+--- !u!114 &8843854059794217499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4926796843675899526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a3dfa0134a354bf2adb40e80e372a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileAudioFeedback
+  impactCue: 1
 --- !u!1 &6820540707136026491
 GameObject:
   m_ObjectHideFlags: 0

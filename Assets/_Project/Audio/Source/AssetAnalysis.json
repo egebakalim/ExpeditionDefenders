@@ -1,0 +1,362 @@
+{
+  "SFX/ArcherFire.wav": {
+    "seconds": 0.2,
+    "peak": 0.719970703125,
+    "rms": 0.07790831784924362,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 8864
+  },
+  "SFX/ArcherImpact.wav": {
+    "seconds": 0.18,
+    "peak": 0.719970703125,
+    "rms": 0.07912827968643033,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 7982
+  },
+  "SFX/CannonFire.wav": {
+    "seconds": 0.48,
+    "peak": 0.719970703125,
+    "rms": 0.14865416054747424,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 21212
+  },
+  "SFX/CannonImpact.wav": {
+    "seconds": 0.9,
+    "peak": 0.719970703125,
+    "rms": 0.17709824536436186,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 39734
+  },
+  "SFX/FrostFire.wav": {
+    "seconds": 0.4,
+    "peak": 0.719970703125,
+    "rms": 0.1908497534877119,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 17684
+  },
+  "SFX/FrostImpact.wav": {
+    "seconds": 0.48,
+    "peak": 0.719970703125,
+    "rms": 0.11228990873189168,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 21212
+  },
+  "SFX/ArcaneFire.wav": {
+    "seconds": 0.6,
+    "peak": 0.719970703125,
+    "rms": 0.18678442844569088,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 26504
+  },
+  "SFX/ArcaneImpact.wav": {
+    "seconds": 0.5,
+    "peak": 0.719970703125,
+    "rms": 0.12146578219181517,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 22094
+  },
+  "SFX/BannerActivate.wav": {
+    "seconds": 0.9500226757369614,
+    "peak": 0.719970703125,
+    "rms": 0.23568190142030448,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 41940
+  },
+  "SFX/StormFire.wav": {
+    "seconds": 0.24997732426303854,
+    "peak": 0.719970703125,
+    "rms": 0.08328212745125976,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 11068
+  },
+  "SFX/StormImpact.wav": {
+    "seconds": 0.22,
+    "peak": 0.719970703125,
+    "rms": 0.076709433709035,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 9746
+  },
+  "SFX/EnemyDeath.wav": {
+    "seconds": 0.2700226757369614,
+    "peak": 0.719970703125,
+    "rms": 0.09042173626808653,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 11952
+  },
+  "SFX/CastleDamage.wav": {
+    "seconds": 0.5,
+    "peak": 0.719970703125,
+    "rms": 0.08464511886292153,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 22094
+  },
+  "SFX/BossArrival.wav": {
+    "seconds": 1.4499773242630385,
+    "peak": 0.719970703125,
+    "rms": 0.20177800819852174,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 63988
+  },
+  "SFX/KingSummon.wav": {
+    "seconds": 0.8499773242630385,
+    "peak": 0.719970703125,
+    "rms": 0.2989119681804823,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 37528
+  },
+  "SFX/AlphaBurst.wav": {
+    "seconds": 0.7,
+    "peak": 0.719970703125,
+    "rms": 0.15920945277875997,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 30914
+  },
+  "SFX/GolemShield.wav": {
+    "seconds": 0.8,
+    "peak": 0.719970703125,
+    "rms": 0.07568287975667058,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 35324
+  },
+  "SFX/TitanSummon.wav": {
+    "seconds": 1.2,
+    "peak": 0.719970703125,
+    "rms": 0.1517633327817091,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 52964
+  },
+  "SFX/WaveStart.wav": {
+    "seconds": 0.8,
+    "peak": 0.719970703125,
+    "rms": 0.32544690131416343,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 35324
+  },
+  "SFX/WaveComplete.wav": {
+    "seconds": 0.9500226757369614,
+    "peak": 0.719970703125,
+    "rms": 0.163669349275712,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 41940
+  },
+  "SFX/Victory.wav": {
+    "seconds": 2.5,
+    "peak": 0.719970703125,
+    "rms": 0.2322167226054276,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 110294
+  },
+  "SFX/Defeat.wav": {
+    "seconds": 2.5,
+    "peak": 0.719970703125,
+    "rms": 0.23691660786615168,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 110294
+  },
+  "SFX/Build.wav": {
+    "seconds": 0.5,
+    "peak": 0.719970703125,
+    "rms": 0.07938879357607222,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 22094
+  },
+  "SFX/Upgrade.wav": {
+    "seconds": 0.9,
+    "peak": 0.719970703125,
+    "rms": 0.13796241826205646,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 39734
+  },
+  "SFX/Sell.wav": {
+    "seconds": 0.6,
+    "peak": 0.719970703125,
+    "rms": 0.16296194772238057,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 26504
+  },
+  "SFX/Invalid.wav": {
+    "seconds": 0.3,
+    "peak": 0.719970703125,
+    "rms": 0.14756743769211753,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 13274
+  },
+  "SFX/InsufficientGold.wav": {
+    "seconds": 0.36,
+    "peak": 0.719970703125,
+    "rms": 0.1553541523139904,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 15920
+  },
+  "UI/UIHover.wav": {
+    "seconds": 0.08,
+    "peak": 0.719970703125,
+    "rms": 0.1683756511529809,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 3572
+  },
+  "UI/UIClick.wav": {
+    "seconds": 0.14,
+    "peak": 0.719970703125,
+    "rms": 0.16046496931072676,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 6218
+  },
+  "UI/UINavigate.wav": {
+    "seconds": 0.2700226757369614,
+    "peak": 0.719970703125,
+    "rms": 0.1656540069911646,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 11952
+  },
+  "UI/UIConfirm.wav": {
+    "seconds": 0.4,
+    "peak": 0.719970703125,
+    "rms": 0.1293584750082399,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 17684
+  },
+  "UI/UIFail.wav": {
+    "seconds": 0.36,
+    "peak": 0.719970703125,
+    "rms": 0.13992982816242294,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 15920
+  },
+  "UI/SummonAnticipation.wav": {
+    "seconds": 0.8499773242630385,
+    "peak": 0.719970703125,
+    "rms": 0.1672301422939569,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 37528
+  },
+  "UI/UnlockReveal.wav": {
+    "seconds": 1.4,
+    "peak": 0.719970703125,
+    "rms": 0.15386336713246931,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 61784
+  },
+  "Music/EmeraldFrontier.wav": {
+    "seconds": 135.52943310657596,
+    "peak": 0.54998779296875,
+    "rms": 0.13620168952145295,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 5976892
+  },
+  "Music/MarchOfTheDefenders.wav": {
+    "seconds": 144.90566893424037,
+    "peak": 0.54998779296875,
+    "rms": 0.12377896029131853,
+    "endpoint_samples": [
+      0,
+      0
+    ],
+    "bytes": 6390384
+  }
+}

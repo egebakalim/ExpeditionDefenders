@@ -1,0 +1,81 @@
+Actual macOS standalone Development/Mono verification; isolated product/save identity. UI tests invoke real UnityEvent handlers; native input smoke is reported separately.
+PASS Idle: actual1920x1080 render
+PASS Late: actual1920x1080 render
+PASS Stress120: actual1920x1080 render
+PASS Late2x: actual1920x1080 render
+PASS No generated map meshes in menu0
+PASS Soak menu0: one audio service
+PASS Soak menu0:18 sources
+PASS Soak menu0: one EventSystem
+PASS Soak menu0: no missing scripts
+PASS Soak pause0
+PASS Soak restart destroys old manager0
+PASS No generated map meshes in menu1
+PASS Soak menu1: one audio service
+PASS Soak menu1:18 sources
+PASS Soak menu1: one EventSystem
+PASS Soak menu1: no missing scripts
+PASS Soak pause1
+PASS Soak restart destroys old manager1
+PASS No generated map meshes in menu2
+PASS Soak menu2: one audio service
+PASS Soak menu2:18 sources
+PASS Soak menu2: one EventSystem
+PASS Soak menu2: no missing scripts
+PASS Soak pause2
+PASS Soak restart destroys old manager2
+PASS No generated map meshes in menu3
+PASS Soak menu3: one audio service
+PASS Soak menu3:18 sources
+PASS Soak menu3: one EventSystem
+PASS Soak menu3: no missing scripts
+PASS Soak pause3
+PASS Soak restart destroys old manager3
+PASS No generated map meshes in menu4
+PASS Soak menu4: one audio service
+PASS Soak menu4:18 sources
+PASS Soak menu4: one EventSystem
+PASS Soak menu4: no missing scripts
+PASS Soak pause4
+PASS Soak restart destroys old manager4
+PASS No generated map meshes in menu5
+PASS Soak menu5: one audio service
+PASS Soak menu5:18 sources
+PASS Soak menu5: one EventSystem
+PASS Soak menu5: no missing scripts
+PASS Soak pause5
+PASS Soak restart destroys old manager5
+PASS No generated map meshes in menu6
+PASS Soak menu6: one audio service
+PASS Soak menu6:18 sources
+PASS Soak menu6: one EventSystem
+PASS Soak menu6: no missing scripts
+PASS Soak pause6
+PASS Soak restart destroys old manager6
+PASS No generated map meshes in menu7
+PASS Soak menu7: one audio service
+PASS Soak menu7:18 sources
+PASS Soak menu7: one EventSystem
+PASS Soak menu7: no missing scripts
+PASS Soak pause7
+PASS Soak restart destroys old manager7
+PASS No generated map meshes in menu8
+PASS Soak menu8: one audio service
+PASS Soak menu8:18 sources
+PASS Soak menu8: one EventSystem
+PASS Soak menu8: no missing scripts
+PASS Soak pause8
+PASS Soak restart destroys old manager8
+PASS No generated map meshes in menu9
+PASS Soak menu9: one audio service
+PASS Soak menu9:18 sources
+PASS Soak menu9: one EventSystem
+PASS Soak menu9: no missing scripts
+PASS Soak pause9
+PASS Soak restart destroys old manager9
+PASS No generated map meshes in menu10
+PASS Final soak menu: one audio service
+PASS Final soak menu:18 sources
+PASS Final soak menu: one EventSystem
+PASS Final soak menu: no missing scripts
+RESULT: 79 passed, 0 failures

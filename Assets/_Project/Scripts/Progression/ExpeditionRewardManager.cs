@@ -12,6 +12,9 @@ public class ExpeditionRewardManager : MonoBehaviour
     public bool HasCalculatedReward { get; private set; }
     public bool HasSavedResult { get; private set; }
     public string SaveError { get; private set; }
+    public bool IsSaving { get; private set; }
+    public ExpeditionRewardBreakdown Breakdown { get; private set; }
+    public event Action SettlementChanged;
 
     public event Action<int> OnRewardCalculated;
     public event Action<int> OnRewardSaved;
@@ -55,8 +58,8 @@ public class ExpeditionRewardManager : MonoBehaviour
 
         resultWasVictory = state == GameState.Victory;
         resultKills = statistics.TotalKills;
-        EarnedCrystals = ExpeditionRewardCalculator.Calculate(resultWasVictory,
-            statistics.CastleHealthRemaining, resultKills);
+        Breakdown = ExpeditionRewardCalculator.Breakdown(resultWasVictory, statistics.CastleHealthRemaining, resultKills);
+        EarnedCrystals = Breakdown.Total;
         HasCalculatedReward = true;
 
         Debug.Log($"Expedition Reward | Result: {state} | Crystals earned: {EarnedCrystals}", this);
@@ -68,22 +71,28 @@ public class ExpeditionRewardManager : MonoBehaviour
     {
         if (!HasCalculatedReward) return false;
         if (HasSavedResult) return true;
-
-        if (!ProgressionSaveSystem.TryRecordExpedition(expeditionId,
-            resultWasVictory, EarnedCrystals, resultKills, out string error))
+        if (IsSaving) return false;
+        IsSaving = true;
+        SettlementChanged?.Invoke();
+        try
         {
-            SaveError = error;
-            Debug.LogError("Expedition result NOT saved. " + error +
-                " Retry before restarting or quitting.", this);
-            return false;
-        }
+            if (!ProgressionSaveSystem.TryRecordExpedition(expeditionId,
+                resultWasVictory, EarnedCrystals, resultKills, out string error))
+            {
+                SaveError = error;
+                Debug.LogError("Expedition result NOT saved. " + error +
+                    " Retry before restarting or quitting.", this);
+                return false;
+            }
 
-        HasSavedResult = true;
-        SaveError = null;
-        Debug.Log($"Expedition result saved | Crystals credited: {EarnedCrystals}", this);
-        LogProgression();
-        OnRewardSaved?.Invoke(EarnedCrystals);
-        return true;
+            HasSavedResult = true;
+            SaveError = null;
+            Debug.Log($"Expedition result saved | Crystals credited: {EarnedCrystals}", this);
+            LogProgression();
+            OnRewardSaved?.Invoke(EarnedCrystals);
+            return true;
+        }
+        finally { IsSaving = false; SettlementChanged?.Invoke(); }
     }
 
     [ContextMenu("Log Progression")]

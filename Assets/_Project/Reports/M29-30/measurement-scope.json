@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "platform": "macOS rendered Editor Play Mode; no standalone player built",
+  "benchmarkResolution": "1920x1080 (Camera.pixelWidth/pixelHeight asserted)",
+  "warmupSeconds": 5,
+  "sampleSecondsPerScenario": 15,
+  "trialsPerPhase": 1,
+  "scenarioCountPerPhase": 9,
+  "percentageImprovementClaimed": false,
+  "gcRawCountCalibration": {
+    "threadAllocationCounterSupported": false,
+    "collectionCounterObservedKnownCollect": true,
+    "knownAllocationBytes": 4096,
+    "observedBytes": 0,
+    "before": [
+      2153,
+      2153,
+      2153
+    ],
+    "after": [
+      2154,
+      2154,
+      2154
+    ]
+  },
+  "gcFrameAllocationsScope": "ProfilerRecorder whole Editor frame including fixture overhead; not game-only allocations",
+  "memoryUnits": "benchmark-summary.csv *MB columns are MiB (bytes / 1048576); lifecycle CSV stores bytes. unityTotalAllocatedBytes is Unity Profiler total allocated memory, not a proven standalone/native-only footprint. Object counts include loaded Editor resources.",
+  "rawFrames": "18 *-frames.csv files; scenario JSON contains counts, metadata and counter means. Counters preserve their native units; timings in counterMeans are nanoseconds. Summary timing columns use ms/us.",
+  "CSVPeakAudio": "peakAudio is peak playing gameplay voices, not source count; persistent audio has18 sources (16 SFX + music/UI).",
+  "poolGrowth": "Expansion fields count frames with higher retained capacity; not exact Instantiate events. Enemy/projectile retained limits are per prefab; VFX64 and SFX16 are global service caps.",
+  "balanceAcceleration": "8x functional only, production wave/stats/economy/HP and legal actions; not a human pacing or FPS result.",
+  "realSaveFilesIncluded": false
+}

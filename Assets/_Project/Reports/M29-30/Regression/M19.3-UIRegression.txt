@@ -1,0 +1,113 @@
+Milestone19.3 actual Play Mode UI/restart regression
+PHASE 0
+PASS Initial load: authoritative state resets to Playing1x
+PASS Initial load: gold350/castle20/all statistics reset
+PASS Initial load: initial20s countdown and clean enemy/boss lifecycle
+PASS Initial load: no old towers/projectiles/effects/modal/camera lock
+PASS Initial load: one manager/menu/EventSystem/lighting scope
+PASS Initial load: generated map and current-theme lighting match
+PASS Game camera actually renders1920x1080
+PASS 1920x1080: existing pixel-perfect/SDF Canvas scaling preserved
+PASS 1920x1080: all modal cards fit the viewport
+PASS 1920x1080: every new label uses existing SDF font and explicit sizing
+PASS Actual ground ray/mouse builds a paid Archer for100 on procedural terrain
+PASS One pause click after3 re-enables emits one event and clears world interaction
+PASS Pause fade completes at zero time scale
+PASS Paused1080: existing pixel-perfect/SDF Canvas scaling preserved
+PASS Paused1080: all modal cards fit the viewport
+PASS Paused1080: every new label uses existing SDF font and explicit sizing
+PASS Pause guards upgrade/sell without spending/refunding
+PASS Full-screen modal raycast shield blocks placement/selection/camera
+PASS Paused2x UI updates authoritative selection and both HUD highlights
+PASS P resumes2x and restores camera after fade
+PASS At2x statistics record twice scaled time versus active real time
+PASS F1 synchronizes normal speed
+PASS At1x scaled and active real clocks advance equally
+PASS F2 synchronizes double speed
+PASS Real spawning coroutine starts short pause fixture
+PASS Archer actually launches a pooled projectile before pausing
+PASS Pause freezes live enemy movement and the existing spawn interval
+PASS Pause freezes attack cooldown and live projectile positions
+PASS Pause freezes boss ability timer and Frost expiry
+PASS Both statistics clocks exclude paused wall-clock duration
+PASS Existing boss HUD and wave Start button remain correct during pause
+PASS Resume continues same wave, movement, boss timer and Frost duration
+PASS Pause freezes next build countdown without resetting it
+PASS Active Restart opens confirmation
+PASS Cancel Restart keeps current expedition/resources
+PASS Confirmed active restart: previous manager and owned generated meshes destroyed
+PASS Confirmed active restart: authoritative state resets to Playing1x
+PASS Confirmed active restart: gold350/castle20/all statistics reset
+PASS Confirmed active restart: initial20s countdown and clean enemy/boss lifecycle
+PASS Confirmed active restart: no old towers/projectiles/effects/modal/camera lock
+PASS Confirmed active restart: one manager/menu/EventSystem/lighting scope
+PASS Confirmed active restart: generated map and current-theme lighting match
+PASS Random-seed actual restart creates a new expedition seed
+PASS Results fixture starts real wave1
+PASS Results fixture starts real wave2
+PASS Real final reward included before Victory and displayed gold284 after paid construction
+PASS Actual Victory displays the shared results card
+PASS Victory all seven numerical result fields match actual statistics
+PASS Victory duration/theme/seed come from actual statistics
+PASS Victory disables gameplay time controls and camera
+PASS Terminal guards reject upgrade/sell without spending/refunding
+PASS Terminal overlay also blocks placement/selection through their public APIs
+PASS Results fade and trophy entrance finish at zero time scale
+PASS Game camera actually renders2560x1440
+PASS 2560x1440: existing pixel-perfect/SDF Canvas scaling preserved
+PASS 2560x1440: all modal cards fit the viewport
+PASS 2560x1440: every new label uses existing SDF font and explicit sizing
+PASS Victory button restart: previous manager and owned generated meshes destroyed
+PASS Victory button restart: authoritative state resets to Playing1x
+PASS Victory button restart: gold350/castle20/all statistics reset
+PASS Victory button restart: initial20s countdown and clean enemy/boss lifecycle
+PASS Victory button restart: no old towers/projectiles/effects/modal/camera lock
+PASS Victory button restart: one manager/menu/EventSystem/lighting scope
+PASS Victory button restart: generated map and current-theme lighting match
+PASS Defeat fixture starts actual wave
+PASS Real Titan escape defeats full20HP castle and results include final escaped boss
+PASS Actual Defeat displays the shared results card
+PASS Defeat all seven numerical result fields match actual statistics
+PASS Defeat duration/theme/seed come from actual statistics
+PASS Defeat disables gameplay time controls and camera
+PASS Keyboard pause/speed cannot replace or resume terminal results
+PASS Defeat R restart: previous manager and owned generated meshes destroyed
+PASS Defeat R restart: authoritative state resets to Playing1x
+PASS Defeat R restart: gold350/castle20/all statistics reset
+PASS Defeat R restart: initial20s countdown and clean enemy/boss lifecycle
+PASS Defeat R restart: no old towers/projectiles/effects/modal/camera lock
+PASS Defeat R restart: one manager/menu/EventSystem/lighting scope
+PASS Defeat R restart: generated map and current-theme lighting match
+PASS No missing scripts after all UI, pooling and restart exercises
+PHASE 1
+PASS Initial load: authoritative state resets to Playing1x
+PASS Initial load: gold350/castle20/all statistics reset
+PASS Initial load: initial20s countdown and clean enemy/boss lifecycle
+PASS Initial load: no old towers/projectiles/effects/modal/camera lock
+PASS Initial load: one manager/menu/EventSystem/lighting scope
+PASS Initial load: generated map and current-theme lighting match
+PASS Game camera actually renders1920x1080
+PASS 1920x1080: existing pixel-perfect/SDF Canvas scaling preserved
+PASS 1920x1080: all modal cards fit the viewport
+PASS 1920x1080: every new label uses existing SDF font and explicit sizing
+PASS Disposable saved fixed-seed scene starts with12345/FrozenHighlands
+PASS Fixed-seed restart0: previous manager and owned generated meshes destroyed
+PASS Fixed-seed restart0: authoritative state resets to Playing1x
+PASS Fixed-seed restart0: gold350/castle20/all statistics reset
+PASS Fixed-seed restart0: initial20s countdown and clean enemy/boss lifecycle
+PASS Fixed-seed restart0: no old towers/projectiles/effects/modal/camera lock
+PASS Fixed-seed restart0: one manager/menu/EventSystem/lighting scope
+PASS Fixed-seed restart0: generated map and current-theme lighting match
+PASS Actual fixed-seed scene restart reproduces route/theme/seed
+PASS Fixed-seed restart1: previous manager and owned generated meshes destroyed
+PASS Fixed-seed restart1: authoritative state resets to Playing1x
+PASS Fixed-seed restart1: gold350/castle20/all statistics reset
+PASS Fixed-seed restart1: initial20s countdown and clean enemy/boss lifecycle
+PASS Fixed-seed restart1: no old towers/projectiles/effects/modal/camera lock
+PASS Fixed-seed restart1: one manager/menu/EventSystem/lighting scope
+PASS Fixed-seed restart1: generated map and current-theme lighting match
+PASS Actual fixed-seed scene restart reproduces route/theme/seed
+PASS Active Quit requires confirmation while frozen
+PASS Cancel Quit preserves active expedition
+PASS Confirmed Quit Game exits Play Mode in the Editor
+RESULT: 0 failures

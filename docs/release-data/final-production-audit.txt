@@ -1,0 +1,60 @@
+M29-30 final production audit Unity 6000.3.29f1
+PASS Actual Unity project compilation complete
+PASS Temporary save routing cleared
+PASS Temporary benchmark scenes removed
+PASS Audio.Master: original existence and value restored
+PASS Audio.Music: original existence and value restored
+PASS Audio.SFX: original existence and value restored
+PASS Audio.UI: original existence and value restored
+PASS Production build list MainMenu0/GameScene1 and no fixture
+PASS Original PC quality/VSync restored
+PASS Ground layer preserved
+PASS EnemyPath layer preserved
+PASS BuildObstacle layer preserved
+PASS Tower layer preserved
+PASS Enemy layer preserved
+PASS MainMenu: one configured audio service
+PASS MainMenu: one EventSystem
+PASS MainMenu: no missing scripts
+PASS MainMenu: no benchmark component/reference
+PASS GameScene: one configured audio service
+PASS GameScene: one EventSystem
+PASS GameScene: no missing scripts
+PASS GameScene: no benchmark component/reference
+PASS Starting gold350
+PASS Castle maximum20
+PASS Build phase20 seconds
+PASS Standard production wave/enemy/boss references
+PASS Twenty waves with bosses5/10/15/20
+PASS Normal random procedural generation/all3 themes/no override
+PASS Production spawn/projectile logging disabled
+PASS EnemySpawnTester preserved
+PASS Archer: three valid production levels
+PASS Archer: paid tower/combat/data/FirePoint references intact
+PASS Archer: preview remains artwork only
+PASS Cannon: three valid production levels
+PASS Cannon: paid tower/combat/data/FirePoint references intact
+PASS Cannon: preview remains artwork only
+PASS Frost: three valid production levels
+PASS Frost: paid tower/combat/data/FirePoint references intact
+PASS Frost: preview remains artwork only
+PASS Arcane: three valid production levels
+PASS Arcane: paid tower/combat/data/FirePoint references intact
+PASS Arcane: preview remains artwork only
+PASS WarBanner: three valid production levels
+PASS WarBanner: paid tower/combat/data/FirePoint references intact
+PASS WarBanner: preview remains artwork only
+PASS Storm: three valid production levels
+PASS Storm: paid tower/combat/data/FirePoint references intact
+PASS Storm: preview remains artwork only
+PASS Goblin: health/movement/capsule/layer intact
+PASS Wolf: health/movement/capsule/layer intact
+PASS Golem: health/movement/capsule/layer intact
+PASS Shaman: health/movement/capsule/layer intact
+PASS GoblinKing: health/movement/capsule/layer intact
+PASS AlphaWolf: health/movement/capsule/layer intact
+PASS AncientGolem: health/movement/capsule/layer intact
+PASS CorruptedTitan: health/movement/capsule/layer intact
+PASS All 118 custom prefabs contain no missing scripts
+PASS Unchanged crystal reward formula/defeat0/gacha100
+RESULT: 58 passed, 0 failures

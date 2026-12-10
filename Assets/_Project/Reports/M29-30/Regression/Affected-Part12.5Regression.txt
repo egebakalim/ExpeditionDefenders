@@ -1,0 +1,191 @@
+PASS Existing EnemySpawnTester spawned a real pooled enemy on Start
+PASS Configured cosmetic pools prewarm and return all initial test death effects
+PASS Key 1 selects Archer
+PASS Archer balance and footprint unchanged
+PASS Archer exact stationary root collider
+PASS Archer preview contains only visuals
+PASS Archer preview uses identical authored model meshes
+PASS Archer green preview feedback
+PASS Archer red preview feedback
+PASS Archer open free-form ground available
+PASS Archer actual placement spends correct cost
+PASS Archer existing tower footprint blocks overlap
+PASS Archer blocked purchase spends no gold
+PASS Key 2 selects Cannon
+PASS Cannon balance and footprint unchanged
+PASS Cannon exact stationary root collider
+PASS Cannon preview contains only visuals
+PASS Cannon preview uses identical authored model meshes
+PASS Cannon green preview feedback
+PASS Cannon red preview feedback
+PASS Cannon open free-form ground available
+PASS Cannon actual placement spends correct cost
+PASS Cannon existing tower footprint blocks overlap
+PASS Cannon blocked purchase spends no gold
+PASS Key 3 selects Frost
+PASS Frost balance and footprint unchanged
+PASS Frost exact stationary root collider
+PASS Frost preview contains only visuals
+PASS Frost preview uses identical authored model meshes
+PASS Frost green preview feedback
+PASS Frost red preview feedback
+PASS Frost open free-form ground available
+PASS Frost actual placement spends correct cost
+PASS Frost existing tower footprint blocks overlap
+PASS Frost blocked purchase spends no gold
+PASS B placement shortcut preserved
+PASS Escape cancellation preserved
+PASS Insufficient gold creates no tower
+PASS Root outside seven-unit range is ignored despite overlapping capsule
+PASS Target priority remains highest PathProgress within range
+PASS Archer launches pooled arrow from actual TowerAttack
+PASS Archer launches exactly at FirePoint on successful-attack event
+PASS Arrow begins near Archer FirePoint before travel
+PASS Arrow trail emits during flight
+PASS Archer head faces actual acquired target
+PASS Archer applies exactly 25 HP per hit: 75,50,25,0
+PASS Archer successful attacks retain one-second cooldown
+PASS Killed enemy returns to pool and rewards exactly 10 gold
+PASS Archer root and collider stay stationary while aiming
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Returned projectile has no old trail: Projectile_Arrow(Clone)
+PASS Cannon successful shot triggers visible barrel recoil
+PASS Cannon projectile originates at barrel FirePoint
+PASS Cannon rotating head faces target
+PASS Cannon 50 damage, radius 2.5, collider deduplication after tower destruction
+PASS Explosion survives returned cannonball and destroyed firing tower
+Blast ring diagnostic: active=1 alignment=World
+Blast ring position=(0.04, 0.12, -5.03) size=1.505735
+PASS Frost successful shot pulses the crystal
+PASS Frost damage10, slow40%, visible indicator
+PASS Frost preserves base speed and effective slow speed
+PASS Pause freezes crystals, slow time, particles and effect lifetimes
+Expiry sample: 2.101941 scaled seconds after confirmed hit
+PASS Frost indicator and particles clear after two-second expiry
+PASS Death clears slow visual and particles
+PASS Pooled enemy reuse restores full health and clears frost visuals
+PASS Escape clears frost indicator and gives no kill reward
+PASS Arrow pool launch
+PASS Arrow reused trail begins without old points
+PASS Arrow pause freezes projectile position, trail history and smoke
+PASS Arrow LifeVersion cancels stale shot
+PASS Arrow release clears smoke and trails
+PASS Cannonball pool launch
+PASS Cannonball reused trail begins without old points
+PASS Cannonball pause freezes projectile position, trail history and smoke
+PASS Cannonball LifeVersion cancels stale shot
+PASS Cannonball release clears smoke and trails
+PASS Frost pool launch
+PASS Frost reused trail begins without old points
+PASS Frost pause freezes projectile position, trail history and smoke
+PASS Frost LifeVersion cancels stale shot
+PASS Frost release clears smoke and trails
+PASS Cannon recoil moves only barrel child
+PASS Cannon recoil recovers fully
+PASS VFX burst cycle 0 returns all effects
+PASS VFX burst cycle 1 returns all effects
+PASS VFX burst cycle 2 returns all effects
+PASS VFX burst cycle 3 returns all effects
+PASS VFX burst cycle 4 returns all effects
+PASS Steady-state repeated effects reuse warmed instances without growth
+PASS VFX saturation respects global64 cap and skips cosmetics only
+PASS Saturated effects all return to pool
+PASS Actual defeat freezes combat, crystal animation and active effects
+PASS Defeat stops enemy spawning
+PASS No missing scripts in instantiated scene hierarchy
+PASS No missing scripts: Tower_Arcane
+PASS Supported URP materials: Tower_Arcane
+PASS No missing scripts: Tower_Arcane_Preview
+PASS Supported URP materials: Tower_Arcane_Preview
+PASS No missing scripts: Tower_Archer
+PASS Supported URP materials: Tower_Archer
+PASS No missing scripts: Tower_Archer_Preview
+PASS Supported URP materials: Tower_Archer_Preview
+PASS No missing scripts: Tower_Cannon
+PASS Supported URP materials: Tower_Cannon
+PASS No missing scripts: Tower_Cannon_Preview
+PASS Supported URP materials: Tower_Cannon_Preview
+PASS No missing scripts: Tower_Frost
+PASS Supported URP materials: Tower_Frost
+PASS No missing scripts: Tower_Frost_Preview
+PASS Supported URP materials: Tower_Frost_Preview
+PASS No missing scripts: Tower_Storm
+PASS Supported URP materials: Tower_Storm
+PASS No missing scripts: Tower_Storm_Preview
+PASS Supported URP materials: Tower_Storm_Preview
+PASS No missing scripts: Tower_WarBanner
+PASS Supported URP materials: Tower_WarBanner
+PASS No missing scripts: Tower_WarBanner_Preview
+PASS Supported URP materials: Tower_WarBanner_Preview
+PASS No missing scripts: Projectile_Arrow
+PASS Supported URP materials: Projectile_Arrow
+PASS No missing scripts: Projectile_Cannonball
+PASS Supported URP materials: Projectile_Cannonball
+PASS No missing scripts: Projectile_Frost
+PASS Supported URP materials: Projectile_Frost
+PASS No missing scripts: Ability_AlphaWolf
+PASS Supported URP materials: Ability_AlphaWolf
+PASS No missing scripts: Ability_AncientGolem
+PASS Supported URP materials: Ability_AncientGolem
+PASS No missing scripts: Ability_CorruptedTitan
+PASS Supported URP materials: Ability_CorruptedTitan
+PASS No missing scripts: Ability_GoblinKing
+PASS Supported URP materials: Ability_GoblinKing
+PASS No missing scripts: ArcaneBeam
+PASS Supported URP materials: ArcaneBeam
+PASS No missing scripts: ArcaneBossImpact
+PASS Supported URP materials: ArcaneBossImpact
+PASS No missing scripts: ArcaneFire
+PASS Supported URP materials: ArcaneFire
+PASS No missing scripts: ArcaneImpact
+PASS Supported URP materials: ArcaneImpact
+PASS No missing scripts: ArcherFire
+PASS Supported URP materials: ArcherFire
+PASS No missing scripts: ArcherImpact
+PASS Supported URP materials: ArcherImpact
+PASS No missing scripts: BannerGain
+PASS Supported URP materials: BannerGain
+PASS No missing scripts: BannerLose
+PASS Supported URP materials: BannerLose
+PASS No missing scripts: BossReinforcementPortal
+PASS Supported URP materials: BossReinforcementPortal
+PASS No missing scripts: BossShieldImpact
+PASS Supported URP materials: BossShieldImpact
+PASS No missing scripts: CannonFire
+PASS Supported URP materials: CannonFire
+PASS No missing scripts: CannonImpact
+PASS Supported URP materials: CannonImpact
+PASS No missing scripts: Death_AlphaWolf
+PASS Supported URP materials: Death_AlphaWolf
+PASS No missing scripts: Death_AncientGolem
+PASS Supported URP materials: Death_AncientGolem
+PASS No missing scripts: Death_CorruptedTitan
+PASS Supported URP materials: Death_CorruptedTitan
+PASS No missing scripts: Death_Goblin
+PASS Supported URP materials: Death_Goblin
+PASS No missing scripts: Death_GoblinKing
+PASS Supported URP materials: Death_GoblinKing
+PASS No missing scripts: Death_Golem
+PASS Supported URP materials: Death_Golem
+PASS No missing scripts: Death_Shaman
+PASS Supported URP materials: Death_Shaman
+PASS No missing scripts: Death_Wolf
+PASS Supported URP materials: Death_Wolf
+PASS No missing scripts: FrostFire
+PASS Supported URP materials: FrostFire
+PASS No missing scripts: FrostImpact
+PASS Supported URP materials: FrostImpact
+PASS No missing scripts: StormBeam
+PASS Supported URP materials: StormBeam
+PASS No missing scripts: StormFire
+PASS Supported URP materials: StormFire
+PASS No missing scripts: StormImpact
+PASS Supported URP materials: StormImpact
+Screenshots: Library/Part12.5-Models.png, Gameplay.png, CannonCombat.png, FrostCombat.png
+RESULT: 0 failures

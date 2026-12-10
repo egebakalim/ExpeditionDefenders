@@ -1,0 +1,130 @@
+PASS Seed12345 weighted roster remains deterministic and eligible at wave1
+PASS Seed12345 weighted roster remains deterministic and eligible at wave3
+PASS Seed12345 weighted roster remains deterministic and eligible at wave6
+PASS Seed12345 weighted roster remains deterministic and eligible at wave9
+PASS Seed12345 weighted roster remains deterministic and eligible at wave20
+FAIL Existing six plus four death effect prefabs prewarm40 instances within unchanged cap64
+PASS Goblin exact base stats, reward, availability and weight preserved
+PASS Goblin model shares one palette material and at most10 animated renderers
+Goblin model: 2174 triangles, 5 renderers; bounds=(1.53, 1.95, 0.78)
+PASS Goblin model uses unit gameplay root and readable visual dimensions
+PASS Goblin feet align to terrain
+PASS Goblin Enemy-layer trigger remains targetable and nonphysical
+PASS Goblin supported URP model materials
+PASS Goblin visual hierarchy has no blocking colliders or root motion
+PASS Goblin repeated generation leaves exactly one owned model hierarchy
+PASS Wolf exact base stats, reward, availability and weight preserved
+PASS Wolf model shares one palette material and at most10 animated renderers
+Wolf model: 2102 triangles, 10 renderers; bounds=(0.90, 1.55, 3.11)
+PASS Wolf model uses unit gameplay root and readable visual dimensions
+PASS Wolf feet align to terrain
+PASS Wolf Enemy-layer trigger remains targetable and nonphysical
+PASS Wolf supported URP model materials
+PASS Wolf visual hierarchy has no blocking colliders or root motion
+PASS Wolf repeated generation leaves exactly one owned model hierarchy
+PASS Golem exact base stats, reward, availability and weight preserved
+PASS Golem model shares one palette material and at most10 animated renderers
+Golem model: 2034 triangles, 5 renderers; bounds=(2.49, 2.76, 1.16)
+PASS Golem model uses unit gameplay root and readable visual dimensions
+PASS Golem feet align to terrain
+PASS Golem Enemy-layer trigger remains targetable and nonphysical
+PASS Golem supported URP model materials
+PASS Golem visual hierarchy has no blocking colliders or root motion
+PASS Golem repeated generation leaves exactly one owned model hierarchy
+PASS Shaman exact base stats, reward, availability and weight preserved
+PASS Shaman model shares one palette material and at most10 animated renderers
+Shaman model: 1916 triangles, 6 renderers; bounds=(1.51, 2.31, 0.76)
+PASS Shaman model uses unit gameplay root and readable visual dimensions
+PASS Shaman feet align to terrain
+PASS Shaman Enemy-layer trigger remains targetable and nonphysical
+PASS Shaman supported URP model materials
+PASS Shaman visual hierarchy has no blocking colliders or root motion
+PASS Shaman repeated generation leaves exactly one owned model hierarchy
+PASS Goblin actual path movement advances locomotion phase
+PASS Goblin appropriate animated limb count and movement
+PASS Goblin Frost slow preserves40% strength
+PASS Goblin animation follows slowed displacement without double scaling
+PASS Goblin hit flash uses property blocks without new materials
+PASS Goblin pause freezes movement, locomotion, hit feedback and slow time
+PASS Goblin completed flash restores default material state and scale
+PASS Goblin 2x time still synchronizes animation to movement
+PASS Goblin death immediately pools enemy and grants exactly10
+PASS Goblin independent death effect survives enemy deactivation
+PASS Goblin inactive pooled state resets pose, flash, materials and status effects
+PASS Goblin returns to original prefab pool with a fresh life and full HP
+PASS Goblin fresh activation restarts locomotion and clears Frost indicator
+PASS Goblin decorative particles are bounded and use scaled time
+PASS Goblin death effects return to their own pool after completion
+PASS Goblin wave20 difficulty scaling remains unchanged
+PASS Wolf actual path movement advances locomotion phase
+PASS Wolf appropriate animated limb count and movement
+PASS Wolf Frost slow preserves40% strength
+PASS Wolf animation follows slowed displacement without double scaling
+PASS Wolf hit flash uses property blocks without new materials
+PASS Wolf pause freezes movement, locomotion, hit feedback and slow time
+PASS Wolf completed flash restores default material state and scale
+PASS Wolf 2x time still synchronizes animation to movement
+PASS Wolf death immediately pools enemy and grants exactly8
+PASS Wolf independent death effect survives enemy deactivation
+PASS Wolf inactive pooled state resets pose, flash, materials and status effects
+PASS Wolf returns to original prefab pool with a fresh life and full HP
+PASS Wolf fresh activation restarts locomotion and clears Frost indicator
+PASS Wolf decorative particles are bounded and use scaled time
+PASS Wolf death effects return to their own pool after completion
+PASS Wolf wave20 difficulty scaling remains unchanged
+PASS Golem actual path movement advances locomotion phase
+PASS Golem appropriate animated limb count and movement
+PASS Golem Frost slow preserves40% strength
+PASS Golem animation follows slowed displacement without double scaling
+PASS Golem hit flash uses property blocks without new materials
+PASS Golem pause freezes movement, locomotion, hit feedback and slow time
+PASS Golem completed flash restores default material state and scale
+PASS Golem 2x time still synchronizes animation to movement
+PASS Golem death immediately pools enemy and grants exactly15
+PASS Golem independent death effect survives enemy deactivation
+PASS Golem inactive pooled state resets pose, flash, materials and status effects
+PASS Golem returns to original prefab pool with a fresh life and full HP
+PASS Golem fresh activation restarts locomotion and clears Frost indicator
+PASS Golem decorative particles are bounded and use scaled time
+PASS Golem death effects return to their own pool after completion
+PASS Golem wave20 difficulty scaling remains unchanged
+PASS Shaman actual path movement advances locomotion phase
+PASS Shaman appropriate animated limb count and movement
+PASS Shaman Frost slow preserves40% strength
+PASS Shaman animation follows slowed displacement without double scaling
+PASS Shaman hit flash uses property blocks without new materials
+PASS Shaman pause freezes movement, locomotion, hit feedback and slow time
+PASS Shaman completed flash restores default material state and scale
+PASS Shaman 2x time still synchronizes animation to movement
+PASS Shaman death immediately pools enemy and grants exactly12
+PASS Shaman independent death effect survives enemy deactivation
+PASS Shaman inactive pooled state resets pose, flash, materials and status effects
+PASS Shaman returns to original prefab pool with a fresh life and full HP
+PASS Shaman fresh activation restarts locomotion and clears Frost indicator
+PASS Shaman decorative particles are bounded and use scaled time
+PASS Shaman death effects return to their own pool after completion
+PASS Shaman wave20 difficulty scaling remains unchanged
+PASS Castle arrival pools enemy, damages castle once and grants no kill gold
+PASS Escaping enemies do not play death effects
+PASS Goblin projectile contacts configured visual impact point
+PASS Goblin stale arrow cannot damage recycled target
+PASS Wolf projectile contacts configured visual impact point
+PASS Wolf stale arrow cannot damage recycled target
+PASS Golem projectile contacts configured visual impact point
+PASS Golem stale arrow cannot damage recycled target
+PASS Shaman projectile contacts configured visual impact point
+PASS Shaman stale arrow cannot damage recycled target
+PASS Start Wave button remains available during build phase
+PASS Actual Start Wave click spawns weighted enemies and enters Clearing
+PASS Two Goblin kills plus wave reward grant50 and wave completes without waiting for death VFX
+PASS Build phase and Start button return while death particles finish independently
+PASS Pause freezes build countdown and disables Start Wave
+PASS Build countdown automatically starts the next wave
+PASS Defeat stops wave lifecycle, spawning and scaled visuals
+PASS No missing scripts in spawned models, VFX or scene
+PASS Unmodified shared EnemyData: Goblin
+PASS Unmodified shared EnemyData: Wolf
+PASS Unmodified shared EnemyData: Golem
+PASS Unmodified shared EnemyData: Shaman
+All short wave data, funds and model/camera inspection poses were runtime-only; saved wave assets and build duration were not changed.
+RESULT: 1 failures

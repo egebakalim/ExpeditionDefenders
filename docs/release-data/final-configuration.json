@@ -1,0 +1,18 @@
+{
+  "unity": "6000.3.29f1",
+  "company": "Ege Bakalim",
+  "product": "Expedition Defenders",
+  "identifier": "com.Unity-Technologies.com.unity.template.urp-blank",
+  "version": "1.0.0",
+  "backend": "Mono2x",
+  "fullscreen": "Windowed",
+  "windowsModule": false,
+  "macModule": true,
+  "resizable": true,
+  "width": 1600,
+  "height": 900,
+  "scenes": [
+    "Assets/_Project/Scenes/MainMenu.unity",
+    "Assets/_Project/Scenes/GameScene.unity"
+  ]
+}

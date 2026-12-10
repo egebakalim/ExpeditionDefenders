@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-10",
+  "baselineFilesCompared": 1295,
+  "modifiedExistingFilesForThisMilestone": [
+    "Assets/_Project/Editor/TowerPolishRegression.cs",
+    "Assets/_Project/Editor/EnemyVisualRegression.cs",
+    "Assets/_Project/Scripts/Pooling/ProjectilePool.cs",
+    "Assets/_Project/Scripts/Towers/WarBannerAura.cs",
+    "Assets/_Project/Scripts/Towers/TowerTargeting.cs",
+    "Assets/_Project/Scripts/Towers/StormAttack.cs",
+    "Assets/_Project/Scripts/Building/TowerPlacement.cs",
+    "Assets/_Project/Scripts/Enemies/EnemyStatusEffects.cs",
+    "AGENTS.md"
+  ],
+  "removedBaselineFiles": [],
+  "configurationSnapshots": [
+    {
+      "scope": "Assets/_Project/Scenes/",
+      "baselineFileCount": 4,
+      "allByteIdentical": true
+    },
+    {
+      "scope": "Assets/_Project/ScriptableObjects/",
+      "baselineFileCount": 50,
+      "allByteIdentical": true
+    },
+    {
+      "scope": "ProjectSettings/",
+      "baselineFileCount": 26,
+      "allByteIdentical": true
+    },
+    {
+      "scope": "Packages/",
+      "baselineFileCount": 2,
+      "allByteIdentical": true
+    }
+  ],
+  "existingMetadataFilesByteIdentical": 667,
+  "allExistingMetadataPreserved": true,
+  "guidCountScanned": 756,
+  "duplicateGUIDGroups": [],
+  "realProgressionPrimaryAndBackupUnchanged": true,
+  "realSaveContentsIncluded": false,
+  "gitIndexUnchanged": true,
+  "taskSourceAndDocsWhitespaceCheck": "passed",
+  "wholeRepositoryGitDiffCheckExitCode": 2,
+  "preExistingUnitySerializedWhitespaceWarningCount": 101,
+  "preExistingWhitespaceFilesByteIdenticalToTaskStart": [
+    "Assets/_Project/Prefabs/Projectiles/Projectile_Arrow.prefab",
+    "Assets/_Project/Prefabs/Projectiles/Projectile_Cannonball.prefab",
+    "Assets/_Project/Prefabs/Projectiles/Projectile_Frost.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_Arcane.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_Archer.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_Cannon.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_Frost.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_Storm.prefab",
+    "Assets/_Project/Prefabs/Towers/Tower_WarBanner.prefab",
+    "Assets/_Project/Scenes/GameScene.unity"
+  ],
+  "trackedCacheFiles": [],
+  "ignoreChecks": {
+    "Library/M29-30/status.json": true,
+    "Temp/test-cache": true,
+    "Logs/Editor.log": true,
+    "UserSettings/EditorUserSettings.asset": true,
+    "Builds/test-build": true,
+    ".env": true,
+    ".DS_Store": true
+  },
+  "recognizableCredentialSignaturesInTaskTextFiles": [],
+  "credentialScanScope": "new task assets and changed task text files; signature scan is not a universal proof of absence",
+  "newVerificationSourceFiles": [
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseProbe.Strategy.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseProbe.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseProductionAudit.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseRegression.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseSafetyRegression.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseVerification.cs",
+    "Assets/_Project/Editor/ReleaseVerification/ReleaseVerificationCommands.cs"
+  ],
+  "UnityCompileEvidence": [
+    {
+      "task": "Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "workingTree": "Unstaged and untracked earlier milestone work preserved; nothing staged, committed or pushed."
+}
